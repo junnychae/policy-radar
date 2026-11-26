@@ -25,3 +25,9 @@ __pycache__/
 # 윈도우가 만드는 숨김 파일
 Thumbs.db
 desktop.ini
+
+# AI 판정 주고받는 임시 파일·RSS 요약 임시 보관·잠금 (본문 일부가 들어가므로 올리지 않음)
+data/ai_inbox.json
+data/ai_outbox.json
+data/rss_summaries.json
+radar.lock

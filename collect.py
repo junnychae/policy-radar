@@ -34,6 +34,7 @@ SOURCES_FILE = os.path.join(ROOT, "sources.yaml")
 KEYWORDS_FILE = os.path.join(ROOT, "keywords.yaml")
 CRITERIA_FILE = os.path.join(ROOT, "criteria.md")
 JUDGMENTS_FILE = os.path.join(ROOT, "data", "judgments.json")
+SUMMARY_CACHE_FILE = os.path.join(ROOT, "data", "rss_summaries.json")  # git 제외
 ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
 STATUS_FILE = os.path.join(ROOT, "data", "status.json")
 LOG_DIR = os.path.join(ROOT, "logs")
@@ -521,6 +522,9 @@ def collect_source(src, fetcher, items, run_at, env):
         extra = dict(post.get("extra") or {})
         # 내용 검토: 요약은 여기서만 쓰고 버린다. 판단 결과와 고시 번호만 남긴다
         summary = post.pop("summary", None)
+        if summary:
+            # AI 판정 준비용 임시 보관 (git에 올리지 않는 파일, AI 판정이 끝나면 지움)
+            SUMMARY_CACHE[make_id(src["id"], post)] = summary[:1500]
         if summary is not None and rules:
             rv = review_summary(post["title"], summary, rules)
             if rv:
@@ -595,6 +599,19 @@ def classify_only():
     return 0
 
 
+SUMMARY_CACHE = {}
+
+
+def save_summary_cache(judgments):
+    """이번 수집에서 읽은 RSS 요약을 data/rss_summaries.json에 더해 둔다 (git 제외, 로컬 전용).
+    AI나 사람이 이미 판정한 글의 요약은 남기지 않는다."""
+    cache = load_json(SUMMARY_CACHE_FILE, {})
+    cache.update(SUMMARY_CACHE)
+    done = {k for k, v in (judgments or {}).items() if v.get("정한주체") in ("AI", "나")}
+    cache = {k: v for k, v in cache.items() if k not in done}
+    save_json_atomic(SUMMARY_CACHE_FILE, cache)
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     started = now_kst()
@@ -647,6 +664,7 @@ def main():
     judgments = apply_rules(items, run_at)
     ordered = sorted(items.values(), key=sort_key, reverse=True)
     save_json_atomic(ITEMS_FILE, ordered)
+    save_summary_cache(judgments)
     save_json_atomic(STATUS_FILE, {
         "마지막수집": run_at,
         "최초수집": prev_status.get("최초수집", run_at),

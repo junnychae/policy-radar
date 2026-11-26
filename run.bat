@@ -3,7 +3,8 @@ REM ===================================================================
 REM  Policy Radar - daily run
 REM    1) collect.py  collect new posts  -> data\
 REM    2) build.py    make the page      -> docs\index.html
-REM    3) notify.py   Telegram alert (new high-importance posts / 2 failures in a row)
+REM    3) notify.py   Telegram alert (new must-see posts / 2 failures in a row)
+REM  Uses radar.lock (lock.py) so it never overlaps the AI judging task.
 REM    4) git         commit data\ and docs\ if changed, push to GitHub
 REM  Run by Windows Task Scheduler once a day. Double-click also works.
 REM  Output is appended to logs\run.log
@@ -24,6 +25,13 @@ if not exist "%GIT%" set "GIT=git"
 if not exist logs mkdir logs
 echo.>> logs\run.log
 echo ===== %date% %time% =====>> logs\run.log
+
+REM ---- lock: do not run at the same time as the AI judging task (waits up to 30 min)
+"%PY%" lock.py acquire run 1800 >> logs\run.log 2>&1
+if errorlevel 1 (
+  echo [lock] another task is still running - skipped this run>> logs\run.log
+  exit /b 4
+)
 
 set COLLECT_RESULT=0
 if /i "%~1"=="--build-only" goto build
@@ -60,6 +68,7 @@ if errorlevel 1 (
 )
 
 :done
+"%PY%" lock.py release run >> logs\run.log 2>&1
 if "%COLLECT_RESULT%"=="1" exit /b 1
 if "%PUSH_RESULT%"=="1" exit /b 2
 exit /b %BUILD_RESULT%

@@ -19,6 +19,12 @@
 - 공개 저장소 github.com/junnychae/policy-radar, GitHub Pages는 main 브랜치 `docs/` 폴더
   → https://junnychae.github.io/policy-radar/
 - 윈도우 작업 스케줄러 작업 `PolicyRadar`: 매일 09:00 run.bat 실행 (꺼져 있었으면 켜진 뒤 실행, 일반 권한)
+- AI 판정 (판정은 Claude 데스크톱 앱 예약 작업, 스크립트는 준비·검사만):
+  `prepare_ai.py` → `data/ai_inbox.json` → AI가 `ai_instructions.md`대로 `data/ai_outbox.json` 작성 → `apply_ai.py` → `build.py`
+  - 설정은 keywords.yaml `AI 판정` (비교모드 켜기/끝나는 날, 본문 글자 수, 사이트당 원문 읽기 한도)
+  - 내 과거 판정 예시는 `data/feedback.json` (+ 정한주체 '나')에서 최대 40건
+  - `lock.py` 잠금(radar.lock): run.bat('run')과 AI 판정('ai', prepare~apply 동안)이 겹치지 않게. 3시간 지나면 자동 해제
+  - collect.py가 RSS 요약을 `data/rss_summaries.json`에 임시 보관(AI 판정 끝나면 지움)
 - 소스 점검 기록: `notes/source-audit.md`
 
 ## 규칙
@@ -33,9 +39,14 @@
   - '내용 검토' 대상 고시는 복지부 RSS의 주요내용 요약을 키워드 대조에만 잠깐 쓰고 버린다.
     저장은 판단 결과(review), 걸린 키워드(review_hits), 고시 번호(notice_no)만 한다. 요약 문장은 저장하지 않는다.
   - API가 주는 예고 기간·발령일·시행일 같은 날짜 항목은 저장한다.
+  - AI 판정용 임시 파일(`data/ai_inbox.json`, `data/ai_outbox.json`, `data/rss_summaries.json`)에는 RSS 요약과
+    원문 앞부분(1,500자, robots.txt가 허용한 사이트만, 글마다 한 번)이 잠깐 들어간다. 이 파일들은 git에 올리지 않고,
+    inbox와 요약 보관분은 apply_ai.py가 끝나면 지운다. 복지부 글 상세(/board.es)는 robots.txt 금지라 읽지 않는다.
 - 판정 기준은 `criteria.md`(기준 버전 표기), 의원 정보는 `profile.md`, 신호 단어는 `keywords.yaml`의 `판정`에 둔다.
   criteria.md와 keywords.yaml의 신호 단어는 항상 같게 유지하고, 기준을 바꾸면 버전을 올린다.
 - 규칙 판정은 AI나 사람이 정한 판정을 덮어쓰지 않는다. '감시할 고시'는 제목 신호만으로 필요없음이 되지 않는다(내용 검토 '관련 없음'은 예외).
+- AI 판정은 사람('나') 판정을 건드리지 않는다. '감시할 고시'를 AI가 필요없음으로 내면 확인 필요로 바꾼다.
+  비교모드에서 규칙(꼭 볼 것/필요없음)과 AI가 다르면 확인 필요로 돌린다.
 - 비밀번호와 API 인증값은 코드에 적지 않고 .env 파일에 두며, .env는 git에 올리지 않는다.
 - 소스 하나가 실패해도 나머지 수집은 계속하고, 실패는 logs 폴더에 남긴다.
 - 한 단계가 끝나면 실제로 실행해 결과를 보여주고 git 커밋을 남긴다.
