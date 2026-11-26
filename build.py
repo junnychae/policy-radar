@@ -1,7 +1,7 @@
 """수가·정책 레이더 - 페이지 만들기
 
 data/items.json(모은 글)과 data/status.json(마지막 수집 결과)을 읽어
-index.html 한 장을 만든다. 데이터를 페이지 안에 직접 넣으므로
+docs/index.html 한 장을 만든다. 데이터를 페이지 안에 직접 넣으므로
 인터넷이나 서버 없이 더블클릭만으로 열린다.
 
 실행: python build.py
@@ -19,7 +19,8 @@ ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
 STATUS_FILE = os.path.join(ROOT, "data", "status.json")
 SOURCES_FILE = os.path.join(ROOT, "sources.yaml")
 KEYWORDS_FILE = os.path.join(ROOT, "keywords.yaml")
-OUT_FILE = os.path.join(ROOT, "index.html")
+OUT_DIR = os.path.join(ROOT, "docs")  # GitHub Pages가 공개하는 폴더
+OUT_FILE = os.path.join(OUT_DIR, "index.html")
 KST = timezone(timedelta(hours=9))
 
 
@@ -76,6 +77,9 @@ def main():
 
     with open(os.path.join(ROOT, "page_template.html"), encoding="utf-8") as f:
         page = f.read().replace("__DATA__", data)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    # GitHub Pages가 파일을 가공하지 않고 그대로 내보내게 하는 빈 표시 파일
+    open(os.path.join(OUT_DIR, ".nojekyll"), "w").close()
     tmp = OUT_FILE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(page)

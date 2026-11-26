@@ -1,11 +1,14 @@
 @echo off
 REM ===================================================================
-REM  Policy Radar - daily run: collect.py (collect) then build.py (page)
+REM  Policy Radar - daily run
+REM    1) collect.py  collect new posts  -> data\
+REM    2) build.py    make the page      -> docs\index.html
+REM    3) git         commit data\ and docs\ if changed, push to GitHub
 REM  Run by Windows Task Scheduler once a day. Double-click also works.
 REM  Output is appended to logs\run.log
 REM
-REM  run.bat              collect + build page
-REM  run.bat --build-only build page only (no site access)
+REM  run.bat              collect + build + publish
+REM  run.bat --build-only build page only (no site access, no publish)
 REM ===================================================================
 setlocal
 cd /d "%~dp0"
@@ -14,11 +17,14 @@ set PYTHONIOENCODING=utf-8
 
 set "PY=%LOCALAPPDATA%\Programs\Python\Python313\python.exe"
 if not exist "%PY%" set "PY=python"
+set "GIT=%ProgramFiles%\Git\cmd\git.exe"
+if not exist "%GIT%" set "GIT=git"
 
 if not exist logs mkdir logs
 echo.>> logs\run.log
 echo ===== %date% %time% =====>> logs\run.log
 
+set COLLECT_RESULT=0
 if /i "%~1"=="--build-only" goto build
 
 "%PY%" collect.py >> logs\run.log 2>&1
@@ -28,5 +34,27 @@ set COLLECT_RESULT=%errorlevel%
 "%PY%" build.py >> logs\run.log 2>&1
 set BUILD_RESULT=%errorlevel%
 
+if /i "%~1"=="--build-only" goto done
+if not "%BUILD_RESULT%"=="0" goto done
+
+REM ---- publish: only data\ and docs\ are committed automatically
+"%GIT%" add -- data docs >> logs\run.log 2>&1
+"%GIT%" diff --cached --quiet -- data docs
+if errorlevel 1 (
+  "%GIT%" commit -q -m "auto: daily collect %date%" -- data docs >> logs\run.log 2>&1
+  echo [publish] committed changes in data/docs>> logs\run.log
+) else (
+  echo [publish] no changes to commit>> logs\run.log
+)
+"%GIT%" push -q origin main >> logs\run.log 2>&1
+if errorlevel 1 (
+  echo [publish] PUSH FAILED - page on GitHub not updated. Will retry next run.>> logs\run.log
+  set PUSH_RESULT=1
+) else (
+  echo [publish] pushed to GitHub>> logs\run.log
+)
+
+:done
 if "%COLLECT_RESULT%"=="1" exit /b 1
+if "%PUSH_RESULT%"=="1" exit /b 2
 exit /b %BUILD_RESULT%

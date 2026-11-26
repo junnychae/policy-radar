@@ -8,9 +8,12 @@
 
 - `collect.py` 수집 (+ 분류) → `data/items.json`, `data/status.json`, `logs/collect-날짜.log`
   - `python collect.py --classify-only`: 사이트 접속 없이 keywords.yaml로 다시 분류만
-- `build.py` + `page_template.html` → `index.html` (데이터를 페이지 안에 넣음, 더블클릭으로 열림)
+- `build.py` + `page_template.html` → `docs/index.html` (데이터를 페이지 안에 넣음, 더블클릭으로 열림, noindex)
 - `sources.yaml` 소스 목록, `keywords.yaml` 분류·중요도 규칙 (사용자가 메모장으로 고침)
-- `run.bat`: 수집 → 페이지 생성. 출력은 `logs/run.log`. `run.bat --build-only`는 사이트 접속 없이 페이지만
+- `run.bat`: 수집 → 페이지 생성 → `data/`·`docs/`만 자동 커밋하고 GitHub에 push. 출력은 `logs/run.log`.
+  `run.bat --build-only`는 사이트 접속·커밋·push 없이 페이지만
+- 공개 저장소 github.com/junnychae/policy-radar, GitHub Pages는 main 브랜치 `docs/` 폴더
+  → https://junnychae.github.io/policy-radar/
 - 윈도우 작업 스케줄러 작업 `PolicyRadar`: 매일 09:00 run.bat 실행 (꺼져 있었으면 켜진 뒤 실행, 일반 권한)
 - 소스 점검 기록: `notes/source-audit.md`
 

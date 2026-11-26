@@ -1,9 +1,26 @@
 # 비밀번호·API 인증값 (절대 git에 올리지 않음)
 .env
+.env.*
+*.key
+*.pem
+credentials*.json
+secrets*
 
-# 실행 기록
+# 실행 기록 (내 컴퓨터 경로·시각이 남음)
 logs/
+
+# 저장 도중 생기는 임시 파일
+*.tmp
 
 # 파이썬 임시 파일
 __pycache__/
 *.pyc
+
+# 개인 도구 설정 (Claude·편집기)
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# 윈도우가 만드는 숨김 파일
+Thumbs.db
+desktop.ini
