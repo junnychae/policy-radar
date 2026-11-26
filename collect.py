@@ -7,6 +7,8 @@ sources.yaml에 적힌 소스를 하나씩 읽어, 새 글을 data/items.json에
 
 실행: python collect.py                  수집 + 분류
       python collect.py --classify-only  사이트 접속 없이 저장된 글만 keywords.yaml로 다시 분류
+      python collect.py --only id1,id2   sources.yaml의 해당 소스만 수집 (시험할 때)
+인증값이 필요한 API는 .env 파일의 값을 쓴다 (sources.yaml의 '인증' 항목에 이름만 적음).
 """
 
 import html
@@ -186,7 +188,97 @@ def parse_hira(body):
     return posts
 
 
-PARSERS = {"rss": parse_rss, "hira": parse_hira}
+# ---------------------------------------------------------------- 공식 API (인증값은 .env)
+
+def load_env():
+    """.env 파일의 '이름=값' 줄을 읽는다. 값은 화면이나 기록에 남기지 않는다."""
+    env = {}
+    path = os.path.join(ROOT, ".env")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8-sig") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    env[k.strip()] = v.strip().strip('"').strip("'")
+    return env
+
+
+def need_key(src, env):
+    name = src.get("인증")
+    value = env.get(name, "") if name else ""
+    if not value:
+        raise SourceError(f".env 파일에 {name} 값이 없음")
+    return value
+
+
+def to_date(text):
+    """'2026. 1. 5.' / '20260105' → '2026-01-05'. 알아볼 수 없으면 빈 값."""
+    nums = re.findall(r"\d+", text or "")
+    if len(nums) == 1 and len(nums[0]) == 8:
+        nums = [nums[0][:4], nums[0][4:6], nums[0][6:]]
+    if len(nums) < 3:
+        return ""
+    return f"{int(nums[0]):04d}-{int(nums[1]):02d}-{int(nums[2]):02d}"
+
+
+LAWMAKING = {
+    # 목록 API 이름: (일련번호 필드, 제목 필드, 공개 상세 페이지 주소)
+    "ogLmPp": ("ogLmPpSeq", "lsNm", "https://opinion.lawmaking.go.kr/gcom/ogLmPp/{}"),
+    "ptcpAdmPp": ("ogAdmPpSeq", "admRulNm", "https://opinion.lawmaking.go.kr/gcom/admpp/{}"),
+}
+
+
+def fetch_lawmaking(src, fetcher, env):
+    """국민참여입법센터 입법예고·행정예고 목록 API. 진행 중인 예고를 100건씩 끝까지 받아,
+    sources.yaml의 '기관필터'에 든 소관 기관 것만 남긴다."""
+    oc = need_key(src, env)
+    kind = src["주소"].rstrip("/").rsplit("/", 1)[-1].split(".")[0]
+    seq_tag, title_tag, link = LAWMAKING[kind]
+    wanted = set(src.get("기관필터") or [])
+    posts, page, total = [], 1, None
+    while True:
+        params = dict(src.get("요청값") or {}, OC=oc, pageSize=100, pageIndex=page)
+        body = fetcher.get(src["주소"] + "?" + urllib.parse.urlencode(params))
+        try:
+            root = ET.fromstring(body)
+        except ET.ParseError as e:
+            raise SourceError("API 응답이 XML 형식이 아님") from e
+        if root.findtext("retMsg", "").strip() not in ("200", ""):
+            raise SourceError(f"API가 오류를 알림: {root.findtext('retMsg')}")
+        total = int(root.findtext("totalCnt") or 0)
+        box = root.find("list")
+        rows = list(box) if box is not None else []
+        for row in rows:
+            seq = (row.findtext(seq_tag) or "").strip()
+            agency = (row.findtext("asndOfiNm") or "").strip()
+            if not seq or (wanted and agency not in wanted):
+                continue
+            title = re.sub(r"^\[(진행|종료)\]\s*", "", clean_title(row.findtext(title_tag)))
+            posts.append({
+                "post_no": seq,
+                "title": title,
+                "published": to_date(row.findtext("pntcDt")),
+                "url": link.format(seq),
+                "agency": agency,
+                "extra": {"period_start": to_date(row.findtext("stYd")),
+                          "period_end": to_date(row.findtext("edYd"))},
+            })
+        if not rows or page * 100 >= total or page >= 10:
+            break
+        page += 1
+    return posts, {"읽은글": total}
+
+
+def simple(parser):
+    return lambda src, fetcher, env: (parser(fetcher.get(src["주소"])), {})
+
+
+HANDLERS = {
+    "rss": simple(parse_rss),
+    "hira": simple(parse_hira),
+    "lawmaking": fetch_lawmaking,
+}
 
 
 # ---------------------------------------------------------------- 분류·중요도
@@ -264,30 +356,36 @@ def make_id(source_id, post):
     return f"{source_id}:url:{post['url']}"
 
 
-def collect_source(src, fetcher, items, run_at):
+def collect_source(src, fetcher, items, run_at, env):
     result = {"id": src["id"], "기관": src["기관"], "게시판": src["게시판"],
               "상태": "성공", "읽은글": 0, "새글": 0, "경고": [], "오류": None}
-    parser = PARSERS.get(src["방식"])
-    if parser is None:
+    handler = HANDLERS.get(src["방식"])
+    if handler is None:
         raise SourceError(f"알 수 없는 읽는 방식: {src['방식']}")
 
     had_before = any(k.startswith(src["id"] + ":") for k in items)
-    posts = parser(fetcher.get(src["주소"]))
-    result["읽은글"] = len(posts)
-    if not posts:
+    posts, info = handler(src, fetcher, env)
+    result["읽은글"] = info.get("읽은글", len(posts))
+    if not result["읽은글"]:
         result["경고"].append("글이 0건으로 읽힘 (사이트 구조가 바뀌었을 수 있음)")
+    result.update({k: v for k, v in info.items() if k != "읽은글"})
 
     for post in posts:
         item_id = make_id(src["id"], post)
+        extra = post.get("extra") or {}
         old = items.get(item_id)
         if old:
             if old["title"] != post["title"]:
                 log.info("[%s] 제목 수정 반영: %s → %s", src["id"], old["title"], post["title"])
                 old["title"] = post["title"]
+            for k, v in extra.items():  # 예고 기간 연장 등 바뀐 날짜 반영
+                if v and old.get(k) != v:
+                    log.info("[%s] %s 변경: %s → %s (%s)", src["id"], k, old.get(k), v, old["title"])
+                    old[k] = v
             continue
         items[item_id] = {
             "id": item_id,
-            "agency": src["기관"],
+            "agency": post.get("agency") or src["기관"],
             "board": src["게시판"],
             "title": post["title"],
             "published": post["published"],
@@ -295,10 +393,11 @@ def collect_source(src, fetcher, items, run_at):
             "categories": [],
             "importance": "보통",
             "first_seen": run_at,
+            **{k: v for k, v in extra.items() if v},
         }
         result["새글"] += 1
 
-    if had_before and posts and result["새글"] == len(posts) and src["방식"] != "rss":
+    if had_before and posts and result["새글"] == len(posts) and src["방식"] == "hira":
         result["경고"].append(f"읽은 {len(posts)}건이 모두 새 글 — 그 사이 놓친 글이 있을 수 있음")
     return result
 
@@ -310,7 +409,7 @@ def sort_key(item):
 
 def print_summary(results, total):
     mark = {"성공": "✅", "실패": "❌"}
-    short = {"보건복지부": "복지부", "건강보험심사평가원": "심평원"}
+    short = {"보건복지부": "복지부", "건강보험심사평가원": "심평원", "국민참여입법센터": "입법센터"}
     print()
     print(f"{'결과':<4}{'읽은 글':>6}{'새 글':>6}  소스 / 비고")
     print("-" * 64)
@@ -355,13 +454,25 @@ def main():
 
     items = {it["id"]: it for it in load_json(ITEMS_FILE, [])}
     prev_status = load_json(STATUS_FILE, {})
+    env = load_env()
+
+    # --only 소스id,소스id : 그 소스만 수집 (나머지 소스의 지난 결과는 그대로 둔다)
+    only = None
+    if "--only" in sys.argv[1:]:
+        i = sys.argv.index("--only")
+        only = set(sys.argv[i + 1].split(",")) if i + 1 < len(sys.argv) else set()
+    prev_rows = {r["id"]: r for r in prev_status.get("소스", [])}
 
     results = []
     for src in cfg["소스"]:
         if not src.get("사용", True):
             continue
+        if only is not None and src["id"] not in only:
+            if src["id"] in prev_rows:
+                results.append(prev_rows[src["id"]])
+            continue
         try:
-            r = collect_source(src, fetcher, items, run_at)
+            r = collect_source(src, fetcher, items, run_at, env)
             log.info("[%s] 성공: 읽은 글 %d건, 새 글 %d건", src["id"], r["읽은글"], r["새글"])
             for w in r["경고"]:
                 log.warning("[%s] %s", src["id"], w)

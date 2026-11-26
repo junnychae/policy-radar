@@ -49,3 +49,26 @@
     방식: hira
     주소: https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100
     사용: true
+
+  # ---- 공식 API (인증값은 .env 파일에, 여기에는 이름만)
+  #   기관필터 : 이 소관 기관의 예고만 담음
+  #   요청값   : API에 함께 보낼 값 (diff=0 / closing=N : 진행 중인 예고만)
+  - id: lawmaking_ogLmPp
+    기관: 국민참여입법센터
+    게시판: 입법예고
+    방식: lawmaking
+    주소: https://www.lawmaking.go.kr/rest/ogLmPp.xml
+    인증: LAWMAKING_OC
+    요청값: {diff: "0"}
+    기관필터: [보건복지부, 국토교통부, 고용노동부, 금융위원회]
+    사용: true
+
+  - id: lawmaking_ptcpAdmPp
+    기관: 국민참여입법센터
+    게시판: 행정예고
+    방식: lawmaking
+    주소: https://www.lawmaking.go.kr/rest/ptcpAdmPp.xml
+    인증: LAWMAKING_OC
+    요청값: {closing: "N"}
+    기관필터: [보건복지부, 국토교통부, 고용노동부, 금융위원회]
+    사용: true

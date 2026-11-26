@@ -1,6 +1,7 @@
 # 비밀번호·API 인증값 (절대 git에 올리지 않음)
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 credentials*.json
