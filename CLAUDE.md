@@ -27,6 +27,7 @@
   - collect.py가 RSS 요약을 `data/rss_summaries.json`에 임시 보관(AI 판정 끝나면 지움)
   - Claude 앱 예약 작업 `policy-radar-ai-judging`: 매일 09:30(실제 09:41) prepare → 판정 → apply → `run.bat --after-ai`
     (`--after-ai`: 수집 없이 페이지·알림(AI가 꼭 볼 것으로 올린 새 글만 추가 발송)·커밋·push). 앱이 꺼져 있으면 다음 실행 때 돈다.
+  - run.bat은 다른 폴더에서 실행될 수 있으니 항상 전체 경로로 부른다: `cmd /c ""D:\Claude code\policy-radarun.bat" --after-ai"`
 - 소스 점검 기록: `notes/source-audit.md`
 
 ## 규칙
