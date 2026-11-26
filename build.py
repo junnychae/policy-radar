@@ -17,6 +17,7 @@ import yaml
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
 STATUS_FILE = os.path.join(ROOT, "data", "status.json")
+JUDGMENTS_FILE = os.path.join(ROOT, "data", "judgments.json")
 SOURCES_FILE = os.path.join(ROOT, "sources.yaml")
 KEYWORDS_FILE = os.path.join(ROOT, "keywords.yaml")
 OUT_DIR = os.path.join(ROOT, "docs")  # GitHub Pages가 공개하는 폴더
@@ -56,14 +57,16 @@ def main():
     for it in items:
         src = it["id"].split(":", 1)[0]
         first_batch[src] = min(first_batch.get(src, it["first_seen"]), it["first_seen"])
-    # 내용 검토 결과: 심평원 공지처럼 이어받은 글은 원래 복지부 고시의 결과를 보여 준다
-    by_id = {it["id"]: it for it in items}
+    # 판정(꼭 볼 것 / 확인 필요 / 필요없음)과 한 줄 이유, 누가 정했는지
+    judgments = load_json(JUDGMENTS_FILE, {})
+    versions = set()
     for it in items:
-        origin = by_id.get(it.get("review_from")) if not it.get("review") else it
-        if origin and origin.get("review"):
-            it["rv"] = origin["review"]
-            it["rvHits"] = origin.get("review_hits", [])
-            it["rvFrom"] = it is not origin
+        j = judgments.get(it["id"]) or {}
+        it["verdict"] = j.get("판정", "확인 필요")
+        it["reason"] = j.get("이유", "아직 판정하지 않음")
+        it["by"] = j.get("정한주체", "")
+        it["ver"] = j.get("기준버전", "")
+        versions.add(it["ver"])
 
     for it in items:
         src = it["id"].split(":", 1)[0]
@@ -81,6 +84,7 @@ def main():
         "categories": categories,
         "status": {"lastRun": last_run, "rows": status_rows},
         "builtAt": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
+        "criteriaVersion": ", ".join(sorted(v for v in versions if v)),
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
@@ -95,7 +99,8 @@ def main():
     os.replace(tmp, OUT_FILE)
 
     new_count = sum(it["new"] for it in items)
-    print(f"index.html을 만들었어요: 글 {len(items)}건, 새 글 {new_count}건, 마지막 수집 {last_run}")
+    counts = {v: sum(it["verdict"] == v for it in items) for v in ("꼭 볼 것", "확인 필요", "필요없음")}
+    print(f"index.html을 만들었어요: 글 {len(items)}건 (" + ", ".join(f"{k} {n}" for k, n in counts.items()) + f"), 새 글 {new_count}건, 마지막 수집 {last_run}")
     print(f"열기: {OUT_FILE}")
     return 0
 

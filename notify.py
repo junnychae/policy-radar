@@ -1,7 +1,7 @@
 """수가·정책 레이더 - 텔레그램 알림
 
 매일 수집이 끝난 뒤 실행한다.
-- 마지막 수집에서 새로 들어온 글 가운데 중요도 '높음'이 있을 때만 보낸다 (최대 10건).
+- 마지막 수집에서 새로 들어온 글 가운데 판정이 '꼭 볼 것'인 글이 있을 때만 보낸다 (최대 10건).
 - 새 글이 없으면 보내지 않는다.
 - 같은 소스가 이틀(두 번) 연속 수집에 실패하면 실패 알림을 보낸다.
 - 같은 수집 결과로 두 번 보내지 않는다 (data/notify_state.json에 기록).
@@ -24,6 +24,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
 STATUS_FILE = os.path.join(ROOT, "data", "status.json")
 STATE_FILE = os.path.join(ROOT, "data", "notify_state.json")
+JUDGMENTS_FILE = os.path.join(ROOT, "data", "judgments.json")
+MUST = "꼭 볼 것"
 ENV_FILE = os.path.join(ROOT, ".env")
 PAGE_URL = "https://junnychae.github.io/policy-radar/"
 MAX_ITEMS = 10
@@ -112,7 +114,7 @@ def new_items(items, status):
 
 
 def news_message(day, picked):
-    lines = [f"📡 수가·정책 레이더 · {day}", f"중요도 '높음' 새 글 {len(picked)}건", ""]
+    lines = [f"📡 수가·정책 레이더 · {day}", f"꼭 볼 것 새 글 {len(picked)}건", ""]
     for i, it in enumerate(picked[:MAX_ITEMS], 1):
         lines.append(f"{i}. [{SHORT.get(it['agency'], it['agency'])} {it['board']}] {it['title']}")
         lines.append(it["url"])
@@ -145,8 +147,9 @@ def run():
     failed_now = [(sid, n) for sid, n in streak.items() if n == FAIL_DAYS]
     reasons = {r["id"]: r.get("오류") or "" for r in status.get("소스", [])}
 
-    # 2) 새 글 중 중요도 높음
-    picked = [it for it in new_items(items, status) if it.get("importance") == "높음"]
+    # 2) 새 글 중 판정 '꼭 볼 것'
+    judgments = load_json(JUDGMENTS_FILE, {})
+    picked = [it for it in new_items(items, status) if judgments.get(it["id"], {}).get("판정") == MUST]
 
     sent = []
     if picked:
@@ -163,14 +166,15 @@ def run():
     state["마지막알림수집"] = last_run
     state["연속실패"] = streak
     save_json(STATE_FILE, state)
-    print("[알림] " + (", ".join(sent) + " 보냄" if sent else "보낼 내용 없음 (높음 새 글·연속 실패 없음)"))
+    print("[알림] " + (", ".join(sent) + " 보냄" if sent else "보낼 내용 없음 (꼭 볼 것 새 글·연속 실패 없음)"))
     return 0
 
 
 def test():
     env = load_env()
     items = load_json(ITEMS_FILE, [])
-    sample = [it for it in items if it.get("importance") == "높음"][:2]
+    judgments = load_json(JUDGMENTS_FILE, {})
+    sample = [it for it in items if judgments.get(it["id"], {}).get("판정") == MUST][:2]
     text = news_message("시험", sample).replace("새 글", "예시 글", 1)
     send(env, "🔔 시험 메시지입니다. 이 메시지가 보이면 알림 연결이 잘 된 거예요.\n\n" + text)
     print("[알림] 시험 메시지를 보냈어요. 텔레그램을 확인해 주세요.")

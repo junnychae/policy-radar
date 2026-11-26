@@ -32,6 +32,8 @@ import yaml
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SOURCES_FILE = os.path.join(ROOT, "sources.yaml")
 KEYWORDS_FILE = os.path.join(ROOT, "keywords.yaml")
+CRITERIA_FILE = os.path.join(ROOT, "criteria.md")
+JUDGMENTS_FILE = os.path.join(ROOT, "data", "judgments.json")
 ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
 STATUS_FILE = os.path.join(ROOT, "data", "status.json")
 LOG_DIR = os.path.join(ROOT, "logs")
@@ -285,9 +287,6 @@ HANDLERS = {
 
 # ---------------------------------------------------------------- 분류·중요도
 
-IMPORTANCE_ORDER = ["높음", "보통", "낮음"]
-
-
 def normalize(text):
     """비교용 글자 정리: 가운뎃점 통일(ㆍ・ → ·), 띄어쓰기 제거."""
     text = text.replace("ㆍ", "·").replace("・", "·")
@@ -303,14 +302,25 @@ def words(value, split_commas=True):
     return [normalize(str(w)) for w in value if str(w).strip()]
 
 
+def pairs(value):
+    """판정 이유에 원래 단어를 보여 주려고 (원래 단어, 비교용 단어) 짝으로 읽는다."""
+    if isinstance(value, str):
+        value = value.split(",")
+    return [(str(w).strip(), normalize(str(w))) for w in (value or []) if str(w).strip()]
+
+
 def load_rules():
     with open(KEYWORDS_FILE, encoding="utf-8") as f:
         cfg = yaml.safe_load(f) or {}
-    imp = cfg.get("중요도") or {}
+    judge = cfg.get("판정") or {}
+    agencies = judge.get("기관 기본 필요없음") or []
+    if isinstance(agencies, str):
+        agencies = agencies.split(",")
     return {
         "분류": {name: words(kws) for name, kws in (cfg.get("분류") or {}).items()},
-        "높음": words(imp.get("높음")),
-        "낮음": words(imp.get("낮음")),
+        "꼭": pairs(judge.get("꼭 볼 것 신호")),
+        "없음": pairs(judge.get("필요없음 신호")),
+        "기관없음": {a.strip() for a in agencies if a.strip()},
         # 고시 이름에는 쉼표가 들어갈 수 있어 쉼표로 나누지 않는다
         "감시": words(cfg.get("감시할 고시"), split_commas=False),
         "검토대상": words((cfg.get("내용 검토") or {}).get("대상")),
@@ -350,42 +360,93 @@ def load_watch_names():
     return [str(v).strip() for v in ([value] if isinstance(value, str) else value) if str(v).strip()]
 
 
-def classify(title, rules, review=None):
+def classify(title, rules):
+    """페이지에서 걸러 보기용 분류 꼬리표."""
     t = normalize(title)
     cats = [name for name, kws in rules["분류"].items() if any(k in t for k in kws)]
-    if review:  # 내용 검토 결과가 있으면 그것이 중요도를 정한다
-        importance = {"관련 있음": "높음", "관련 없음": "낮음"}.get(review["result"], "보통")
-    elif any(k in t for k in rules["감시"]) or any(k in t for k in rules["높음"]):
-        importance = "높음"
-    elif any(k in t for k in rules["낮음"]):
-        importance = "낮음"
-    else:
-        importance = "보통"
-    return cats or ["기타"], importance
+    return cats or ["기타"]
 
 
-def apply_rules(items):
-    """저장된 글 전체를 현재 규칙으로 다시 분류한다. 규칙 파일에 문제가 있으면 기존 분류를 그대로 둔다."""
+VERDICTS = ["꼭 볼 것", "확인 필요", "필요없음"]
+
+
+def judge(item, rules, review=None, inherited=None):
+    """규칙 판정 (criteria.md '판정 순서'). 돌려주는 값: (판정, 한 줄 이유)."""
+    t = normalize(item["title"])
+    # 1) 내용 검토 결과가 있는 고시
+    if review:
+        where = f"같은 고시번호({inherited['notice_no']}) 복지부 고시의 요약" if inherited else "고시 요약"
+        if review["result"] == "관련 있음":
+            return "꼭 볼 것", f"{where}에 우리 분야 단어: {', '.join(review.get('hits') or [])}"
+        if review["result"] == "관련 없음":
+            return "필요없음", f"{where}에 우리 분야 내용이 없음"
+        return "확인 필요", f"{where}이 없거나 뭉뚱그려져 있어 판단 불가"
+    # 2) 제목 신호
+    must = [o for o, k in rules["꼭"] if k and k in t]
+    no = [o for o, k in rules["없음"] if k and k in t]
+    watch = any(k in t for k in rules["감시"])
+    if must and not no:
+        return "꼭 볼 것", f"꼭 볼 것 신호: {', '.join(must)}"
+    if no and not must:
+        if watch:  # 3) 감시할 고시는 제목 신호만으로 필요없음 금지
+            return "확인 필요", f"필요없음 신호({', '.join(no)})가 있지만 감시할 고시라서 확인"
+        return "필요없음", f"필요없음 신호: {', '.join(no)}"
+    if must and no:
+        return "확인 필요", f"신호가 엇갈림: 꼭 볼 것({', '.join(must)}) / 필요없음({', '.join(no)})"
+    if item.get("agency") in rules["기관없음"] and not watch:
+        return "필요없음", f"{item['agency']} 글이고 꼭 볼 것 신호가 없음"
+    return "확인 필요", "제목에 판단할 신호 단어가 없음"
+
+
+def criteria_version():
+    """criteria.md 맨 위 '기준 버전 v1'을 읽는다."""
+    try:
+        with open(CRITERIA_FILE, encoding="utf-8") as f:
+            m = re.search(r"기준 버전\s*(v\d+)", f.read(500))
+        return m.group(1) if m else "?"
+    except OSError:
+        return "?"
+
+
+def apply_rules(items, decided_at=None):
+    """저장된 글 전체를 현재 규칙으로 다시 분류·판정한다.
+    판정은 data/judgments.json에 글 번호별로 저장한다. AI나 사람이 정한 판정은 덮어쓰지 않는다.
+    규칙 파일에 문제가 있으면 기존 분류·판정을 그대로 둔다. 돌려주는 값: 판정 사전(실패 시 None)."""
     try:
         rules = load_rules()
     except Exception as e:
-        log.error("keywords.yaml을 읽지 못해 분류를 건너뜀 (기존 분류 유지): %s", e)
-        print(f"⚠️ keywords.yaml을 읽지 못해 분류를 건너뜀 (기존 분류 유지): {e}")
-        return False
+        log.error("keywords.yaml을 읽지 못해 분류·판정을 건너뜀 (기존 결과 유지): %s", e)
+        print(f"⚠️ keywords.yaml을 읽지 못해 분류·판정을 건너뜀 (기존 결과 유지): {e}")
+        return None
+    decided_at = decided_at or now_kst().strftime("%Y-%m-%d %H:%M")
+    version = criteria_version()
+    judgments = load_json(JUDGMENTS_FILE, {})
     # 심평원 공지처럼 요약이 없는 글은, 제목의 고시 번호(제2026-236호)가 같은
     # 복지부 고시의 검토 결과를 이어받는다
     by_no = {it["notice_no"]: it for it in items.values() if it.get("notice_no") and it.get("review")}
     for it in items.values():
-        review = None
+        it.pop("importance", None)  # 예전 중요도(상·중·하)는 판정으로 대신함
+        review, inherited = None, None
         if it.get("review"):
-            review = {"result": it["review"]}
+            review = {"result": it["review"], "hits": it.get("review_hits")}
         else:
             src = by_no.get(notice_no(it["title"]))
             if src and any(k in normalize(it["title"]) for k in rules["검토대상"]):
-                review = {"result": src["review"]}
+                review = {"result": src["review"], "hits": src.get("review_hits")}
+                inherited = src
                 it["review_from"] = src["id"]
-        it["categories"], it["importance"] = classify(it["title"], rules, review)
-    return True
+        it["categories"] = classify(it["title"], rules)
+        old = judgments.get(it["id"])
+        if old and old.get("정한주체") in ("AI", "나"):
+            continue
+        verdict, reason = judge(it, rules, review, inherited)
+        if not old or (old["판정"], old["이유"], old.get("기준버전")) != (verdict, reason, version):
+            judgments[it["id"]] = {"판정": verdict, "이유": reason, "정한주체": "규칙",
+                                   "기준버전": version, "정한시각": decided_at}
+    # 지워진 글의 판정은 남기지 않는다
+    judgments = {k: v for k, v in sorted(judgments.items()) if k in items}
+    save_json_atomic(JUDGMENTS_FILE, judgments)
+    return judgments
 
 
 NOTICE_NO = re.compile(r"제\s*(\d{4})\s*-\s*(\d+)\s*호")
@@ -409,23 +470,27 @@ def review_rules():
     return _RULES_CACHE["rules"]
 
 
-def print_classification(items, show_high=False):
-    cat_count, imp_count = {}, {k: 0 for k in IMPORTANCE_ORDER}
+def print_classification(items, judgments, show_examples=0):
+    cat_count, v_count = {}, {k: 0 for k in VERDICTS}
     for it in items:
         for c in it["categories"]:
             cat_count[c] = cat_count.get(c, 0) + 1
-        imp_count[it["importance"]] = imp_count.get(it["importance"], 0) + 1
+        j = (judgments or {}).get(it["id"])
+        if j:
+            v_count[j["판정"]] = v_count.get(j["판정"], 0) + 1
     print()
+    print("판정별 건수")
+    print("  " + "   ".join(f"{k} {v_count[k]}" for k in VERDICTS))
     print("분류별 건수 (한 글에 여러 분류가 붙을 수 있음)")
     print("  " + "   ".join(f"{c} {n}" for c, n in sorted(cat_count.items(), key=lambda x: -x[1])))
-    print("중요도별 건수")
-    print("  " + "   ".join(f"{k} {imp_count[k]}" for k in IMPORTANCE_ORDER))
-    if show_high:
-        print()
-        print("중요도 '높음' 글")
-        for it in items:
-            if it["importance"] == "높음":
-                print(f"  {it['published'][:10]}  [{', '.join(it['categories'])}]  {it['title']}")
+    if show_examples:
+        for v in VERDICTS:
+            rows = [it for it in items if (judgments or {}).get(it["id"], {}).get("판정") == v]
+            print(f"\n■ {v} ({len(rows)}건) — 예시 {min(show_examples, len(rows))}건")
+            for it in rows[:show_examples]:
+                j = judgments[it["id"]]
+                print(f"  {it['published'][:10]}  {it['agency']} {it['board']}  {it['title']}")
+                print(f"      └ 이유: {j['이유']}  ({j['정한주체']}, 기준 {j['기준버전']})")
 
 
 # ---------------------------------------------------------------- 수집
@@ -485,7 +550,6 @@ def collect_source(src, fetcher, items, run_at, env):
             "published": post["published"],
             "url": post["url"],
             "categories": [],
-            "importance": "보통",
             "first_seen": run_at,
             **{k: v for k, v in extra.items() if v or k == "review_hits"},
         }
@@ -520,13 +584,14 @@ def classify_only():
     """사이트에 접속하지 않고, 저장된 글만 다시 분류한다."""
     items = {it["id"]: it for it in load_json(ITEMS_FILE, [])}
     log.info("===== 다시 분류 (사이트 접속 없음) =====")
-    if not apply_rules(items):
+    judgments = apply_rules(items)
+    if judgments is None:
         return 1
     ordered = sorted(items.values(), key=sort_key, reverse=True)
     save_json_atomic(ITEMS_FILE, ordered)
     log.info("다시 분류 끝: %d건", len(ordered))
-    print(f"저장된 글 {len(ordered)}건을 keywords.yaml 규칙으로 다시 분류했어요.")
-    print_classification(ordered, show_high=True)
+    print(f"저장된 글 {len(ordered)}건을 keywords.yaml 규칙으로 다시 분류·판정했어요. → data/judgments.json")
+    print_classification(ordered, judgments, show_examples=5)
     return 0
 
 
@@ -579,7 +644,7 @@ def main():
                  "상태": "실패", "읽은글": 0, "새글": 0, "경고": [], "오류": reason}
         results.append(r)
 
-    apply_rules(items)
+    judgments = apply_rules(items, run_at)
     ordered = sorted(items.values(), key=sort_key, reverse=True)
     save_json_atomic(ITEMS_FILE, ordered)
     save_json_atomic(STATUS_FILE, {
@@ -589,7 +654,7 @@ def main():
     })
     log.info("===== 수집 끝: 저장된 글 %d건 =====", len(ordered))
     print_summary(results, len(ordered))
-    print_classification(ordered)
+    print_classification(ordered, judgments)
 
     # 모든 소스가 실패했을 때만 '실패'로 끝낸다 (자동 실행 기록에서 알아보기 쉽게)
     return 1 if results and all(r["상태"] == "실패" for r in results) else 0
