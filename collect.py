@@ -5,7 +5,8 @@ sources.yaml에 적힌 소스를 하나씩 읽어, 새 글을 data/items.json에
 - 소스 하나가 실패해도 나머지는 계속 수집하고, 실패는 logs 폴더에 남긴다.
 - 실행할 때마다 robots.txt를 확인하고, 요청 사이에 정해진 간격(기본 1.5초)을 둔다.
 
-실행: python collect.py
+실행: python collect.py                  수집 + 분류
+      python collect.py --classify-only  사이트 접속 없이 저장된 글만 keywords.yaml로 다시 분류
 """
 
 import html
@@ -28,6 +29,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SOURCES_FILE = os.path.join(ROOT, "sources.yaml")
+KEYWORDS_FILE = os.path.join(ROOT, "keywords.yaml")
 ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
 STATUS_FILE = os.path.join(ROOT, "data", "status.json")
 LOG_DIR = os.path.join(ROOT, "logs")
@@ -187,6 +189,73 @@ def parse_hira(body):
 PARSERS = {"rss": parse_rss, "hira": parse_hira}
 
 
+# ---------------------------------------------------------------- 분류·중요도
+
+IMPORTANCE_ORDER = ["높음", "보통", "낮음"]
+
+
+def normalize(text):
+    """비교용 글자 정리: 가운뎃점 통일(ㆍ・ → ·), 띄어쓰기 제거."""
+    text = text.replace("ㆍ", "·").replace("・", "·")
+    return re.sub(r"\s+", "", text)
+
+
+def load_rules():
+    with open(KEYWORDS_FILE, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f) or {}
+    words = lambda lst: [normalize(str(w)) for w in (lst or []) if str(w).strip()]
+    imp = cfg.get("중요도") or {}
+    return {
+        "분류": {name: words(kws) for name, kws in (cfg.get("분류") or {}).items()},
+        "높음": words(imp.get("높음")),
+        "낮음": words(imp.get("낮음")),
+    }
+
+
+def classify(title, rules):
+    t = normalize(title)
+    cats = [name for name, kws in rules["분류"].items() if any(k in t for k in kws)]
+    if any(k in t for k in rules["높음"]):
+        importance = "높음"
+    elif any(k in t for k in rules["낮음"]):
+        importance = "낮음"
+    else:
+        importance = "보통"
+    return cats or ["기타"], importance
+
+
+def apply_rules(items):
+    """저장된 글 전체를 현재 규칙으로 다시 분류한다. 규칙 파일에 문제가 있으면 기존 분류를 그대로 둔다."""
+    try:
+        rules = load_rules()
+    except Exception as e:
+        log.error("keywords.yaml을 읽지 못해 분류를 건너뜀 (기존 분류 유지): %s", e)
+        print(f"⚠️ keywords.yaml을 읽지 못해 분류를 건너뜀 (기존 분류 유지): {e}")
+        return False
+    for it in items.values():
+        it["categories"], it["importance"] = classify(it["title"], rules)
+    return True
+
+
+def print_classification(items, show_high=False):
+    cat_count, imp_count = {}, {k: 0 for k in IMPORTANCE_ORDER}
+    for it in items:
+        for c in it["categories"]:
+            cat_count[c] = cat_count.get(c, 0) + 1
+        imp_count[it["importance"]] = imp_count.get(it["importance"], 0) + 1
+    print()
+    print("분류별 건수 (한 글에 여러 분류가 붙을 수 있음)")
+    print("  " + "   ".join(f"{c} {n}" for c, n in sorted(cat_count.items(), key=lambda x: -x[1])))
+    print("중요도별 건수")
+    print("  " + "   ".join(f"{k} {imp_count[k]}" for k in IMPORTANCE_ORDER))
+    if show_high:
+        print()
+        print("중요도 '높음' 글")
+        for it in items:
+            if it["importance"] == "높음":
+                print(f"  {it['published'][:10]}  [{', '.join(it['categories'])}]  {it['title']}")
+
+
 # ---------------------------------------------------------------- 수집
 
 def make_id(source_id, post):
@@ -254,11 +323,27 @@ def print_summary(results, total):
     print(f"저장된 글 전체: {total}건  →  data/items.json")
 
 
+def classify_only():
+    """사이트에 접속하지 않고, 저장된 글만 다시 분류한다."""
+    items = {it["id"]: it for it in load_json(ITEMS_FILE, [])}
+    log.info("===== 다시 분류 (사이트 접속 없음) =====")
+    if not apply_rules(items):
+        return 1
+    ordered = sorted(items.values(), key=sort_key, reverse=True)
+    save_json_atomic(ITEMS_FILE, ordered)
+    log.info("다시 분류 끝: %d건", len(ordered))
+    print(f"저장된 글 {len(ordered)}건을 keywords.yaml 규칙으로 다시 분류했어요.")
+    print_classification(ordered, show_high=True)
+    return 0
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     started = now_kst()
     run_at = started.strftime("%Y-%m-%d %H:%M")
     setup_logging(started.strftime("%Y-%m-%d"))
+    if "--classify-only" in sys.argv[1:]:
+        return classify_only()
     log.info("===== 수집 시작 =====")
 
     with open(SOURCES_FILE, encoding="utf-8") as f:
@@ -289,6 +374,7 @@ def main():
                  "상태": "실패", "읽은글": 0, "새글": 0, "경고": [], "오류": reason}
         results.append(r)
 
+    apply_rules(items)
     ordered = sorted(items.values(), key=sort_key, reverse=True)
     save_json_atomic(ITEMS_FILE, ordered)
     save_json_atomic(STATUS_FILE, {
@@ -298,6 +384,7 @@ def main():
     })
     log.info("===== 수집 끝: 저장된 글 %d건 =====", len(ordered))
     print_summary(results, len(ordered))
+    print_classification(ordered)
 
     # 모든 소스가 실패했을 때만 '실패'로 끝낸다 (자동 실행 기록에서 알아보기 쉽게)
     return 1 if results and all(r["상태"] == "실패" for r in results) else 0
