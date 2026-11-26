@@ -46,7 +46,7 @@
   "published": "2026-11-26 10:39",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492664&act=view",
   "categories": [
-   "치료재료"
+   "비급여·관리급여"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -74,7 +74,7 @@
   "published": "2026-11-26",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12359",
   "categories": [
-   "수가"
+   "수가·상대가치"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:23"
@@ -113,7 +113,7 @@
   "published": "2026-11-25 14:18",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492658&act=view",
   "categories": [
-   "약제"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -294,7 +294,7 @@
   "published": "2026-11-25",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12357",
   "categories": [
-   "평가"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:23"
@@ -359,7 +359,7 @@
   "published": "2026-11-24 13:18",
   "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492645&act=view",
   "categories": [
-   "기타"
+   "급여기준·심사"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -527,7 +527,7 @@
   "published": "2026-11-24",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12356",
   "categories": [
-   "수가"
+   "수가·상대가치"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:23"
@@ -540,8 +540,8 @@
   "published": "2026-11-24",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12355",
   "categories": [
-   "수가",
-   "급여기준"
+   "수가·상대가치",
+   "비급여·관리급여"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:23"
@@ -554,8 +554,8 @@
   "published": "2026-11-24",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12354",
   "categories": [
-   "수가",
-   "급여기준"
+   "수가·상대가치",
+   "비급여·관리급여"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:23"
@@ -594,7 +594,7 @@
   "published": "2026-11-24",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11982",
   "categories": [
-   "평가"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:23"
@@ -607,8 +607,8 @@
   "published": "2026-11-23 17:15",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492638&act=view",
   "categories": [
-   "수가",
-   "급여기준"
+   "수가·상대가치",
+   "비급여·관리급여"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:21"
@@ -820,7 +820,7 @@
   "published": "2026-11-20 20:05",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492620&act=view",
   "categories": [
-   "급여기준"
+   "급여기준·심사"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -939,7 +939,7 @@
   "categories": [
    "기타"
   ],
-  "importance": "보통",
+  "importance": "낮음",
   "first_seen": "2026-11-26 13:21"
  },
  {
@@ -1114,7 +1114,7 @@
   "categories": [
    "기타"
   ],
-  "importance": "보통",
+  "importance": "낮음",
   "first_seen": "2026-11-26 13:21"
  },
  {
@@ -1151,7 +1151,7 @@
   "published": "2026-11-19 11:47",
   "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492589&act=view",
   "categories": [
-   "평가"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -1222,7 +1222,7 @@
   "published": "2026-11-19",
   "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89524",
   "categories": [
-   "기타"
+   "의원 운영 규제"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 14:02",
@@ -1237,7 +1237,7 @@
   "published": "2026-11-19",
   "url": "https://opinion.lawmaking.go.kr/gcom/admpp/47730",
   "categories": [
-   "기타"
+   "급여기준·심사"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 14:02",
@@ -1252,7 +1252,7 @@
   "published": "2026-11-18 18:20",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492584&act=view",
   "categories": [
-   "신의료기술"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -1265,8 +1265,8 @@
   "published": "2026-11-18 16:03",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492582&act=view",
   "categories": [
-   "수가",
-   "급여기준"
+   "수가·상대가치",
+   "비급여·관리급여"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:21"
@@ -1318,8 +1318,7 @@
   "published": "2026-11-18",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12351",
   "categories": [
-   "약제",
-   "평가"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:23"
@@ -1513,7 +1512,7 @@
   "published": "2026-11-12",
   "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89474",
   "categories": [
-   "기타"
+   "의원 운영 규제"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 14:02",
@@ -1603,9 +1602,9 @@
   "published": "2026-11-11 14:59",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492514&act=view",
   "categories": [
-   "급여기준"
+   "급여기준·심사"
   ],
-  "importance": "보통",
+  "importance": "높음",
   "first_seen": "2026-11-26 13:21"
  },
  {
@@ -1616,8 +1615,8 @@
   "published": "2026-11-11 14:57",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492513&act=view",
   "categories": [
-   "수가",
-   "급여기준"
+   "수가·상대가치",
+   "비급여·관리급여"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:21"
@@ -1658,7 +1657,7 @@
   "published": "2026-11-10 20:15",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492505&act=view",
   "categories": [
-   "급여기준"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -1671,7 +1670,7 @@
   "published": "2026-11-10 15:51",
   "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492497&act=view",
   "categories": [
-   "기타"
+   "의원 운영 규제"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -1684,7 +1683,7 @@
   "published": "2026-11-10 09:47",
   "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492484&act=view",
   "categories": [
-   "기타"
+   "의원 운영 규제"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -1757,7 +1756,7 @@
   "categories": [
    "기타"
   ],
-  "importance": "보통",
+  "importance": "낮음",
   "first_seen": "2026-11-26 13:21"
  },
  {
@@ -1957,7 +1956,7 @@
   "published": "2026-11-05 14:12",
   "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492454&act=view",
   "categories": [
-   "기타"
+   "의원 운영 규제"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -1970,9 +1969,9 @@
   "published": "2026-11-05 09:43",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492447&act=view",
   "categories": [
-   "급여기준"
+   "급여기준·심사"
   ],
-  "importance": "보통",
+  "importance": "높음",
   "first_seen": "2026-11-26 13:21"
  },
  {
@@ -2011,7 +2010,7 @@
   "published": "2026-11-04 09:28",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492434&act=view",
   "categories": [
-   "심사·현지조사"
+   "의원 운영 규제"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:21"
@@ -2039,7 +2038,7 @@
   "published": "2026-11-03 15:33",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492423&act=view",
   "categories": [
-   "약제"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -2108,8 +2107,8 @@
   "published": "2026-10-30 16:32",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492392&act=view",
   "categories": [
-   "수가",
-   "급여기준"
+   "수가·상대가치",
+   "비급여·관리급여"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:21"
@@ -2122,9 +2121,9 @@
   "published": "2026-10-30 16:23",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492391&act=view",
   "categories": [
-   "급여기준"
+   "급여기준·심사"
   ],
-  "importance": "보통",
+  "importance": "높음",
   "first_seen": "2026-11-26 13:21"
  },
  {
@@ -2135,7 +2134,7 @@
   "published": "2026-10-30 14:32",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492387&act=view",
   "categories": [
-   "신의료기술"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -2148,8 +2147,7 @@
   "published": "2026-10-30 14:28",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492386&act=view",
   "categories": [
-   "평가",
-   "신의료기술"
+   "기타"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -2308,8 +2306,8 @@
   "published": "2026-10-29 18:37",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492368&act=view",
   "categories": [
-   "수가",
-   "급여기준"
+   "수가·상대가치",
+   "비급여·관리급여"
   ],
   "importance": "높음",
   "first_seen": "2026-11-26 13:21"
@@ -2322,8 +2320,7 @@
   "published": "2026-10-29 17:09",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492366&act=view",
   "categories": [
-   "급여기준",
-   "심사·현지조사"
+   "수가·상대가치"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
@@ -2336,10 +2333,9 @@
   "published": "2026-10-29 17:00",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492365&act=view",
   "categories": [
-   "급여기준",
-   "약제"
+   "급여기준·심사"
   ],
-  "importance": "보통",
+  "importance": "높음",
   "first_seen": "2026-11-26 13:21"
  },
  {
@@ -2350,7 +2346,7 @@
   "published": "2026-10-29 11:34",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492348&act=view",
   "categories": [
-   "치료재료"
+   "비급여·관리급여"
   ],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"

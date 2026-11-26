@@ -292,22 +292,40 @@ def normalize(text):
     return re.sub(r"\s+", "", text)
 
 
+def words(value, split_commas=True):
+    """키워드 목록을 읽는다. [가, 나] 목록도, '가, 나' 쉼표 나열도 받는다."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        value = value.split(",") if split_commas else [value]
+    return [normalize(str(w)) for w in value if str(w).strip()]
+
+
 def load_rules():
     with open(KEYWORDS_FILE, encoding="utf-8") as f:
         cfg = yaml.safe_load(f) or {}
-    words = lambda lst: [normalize(str(w)) for w in (lst or []) if str(w).strip()]
     imp = cfg.get("중요도") or {}
     return {
         "분류": {name: words(kws) for name, kws in (cfg.get("분류") or {}).items()},
         "높음": words(imp.get("높음")),
         "낮음": words(imp.get("낮음")),
+        # 고시 이름에는 쉼표가 들어갈 수 있어 쉼표로 나누지 않는다
+        "감시": words(cfg.get("감시할 고시"), split_commas=False),
     }
+
+
+def load_watch_names():
+    """'감시할 고시' 원래 이름 목록 (법제처 검색용)."""
+    with open(KEYWORDS_FILE, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f) or {}
+    value = cfg.get("감시할 고시") or []
+    return [str(v).strip() for v in ([value] if isinstance(value, str) else value) if str(v).strip()]
 
 
 def classify(title, rules):
     t = normalize(title)
     cats = [name for name, kws in rules["분류"].items() if any(k in t for k in kws)]
-    if any(k in t for k in rules["높음"]):
+    if any(k in t for k in rules["감시"]) or any(k in t for k in rules["높음"]):
         importance = "높음"
     elif any(k in t for k in rules["낮음"]):
         importance = "낮음"
