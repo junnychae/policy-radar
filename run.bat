@@ -3,12 +3,13 @@ REM ===================================================================
 REM  Policy Radar - daily run
 REM    1) collect.py  collect new posts  -> data\
 REM    2) build.py    make the page      -> docs\index.html
-REM    3) git         commit data\ and docs\ if changed, push to GitHub
+REM    3) notify.py   Telegram alert (new high-importance posts / 2 failures in a row)
+REM    4) git         commit data\ and docs\ if changed, push to GitHub
 REM  Run by Windows Task Scheduler once a day. Double-click also works.
 REM  Output is appended to logs\run.log
 REM
 REM  run.bat              collect + build + publish
-REM  run.bat --build-only build page only (no site access, no publish)
+REM  run.bat --build-only build page only (no site access, no alert, no publish)
 REM ===================================================================
 setlocal
 cd /d "%~dp0"
@@ -35,6 +36,10 @@ set COLLECT_RESULT=%errorlevel%
 set BUILD_RESULT=%errorlevel%
 
 if /i "%~1"=="--build-only" goto done
+
+REM ---- alert (a failure here does not stop publishing)
+"%PY%" notify.py >> logs\run.log 2>&1
+
 if not "%BUILD_RESULT%"=="0" goto done
 
 REM ---- publish: only data\ and docs\ are committed automatically

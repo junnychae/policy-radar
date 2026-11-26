@@ -10,7 +10,10 @@
   - `python collect.py --classify-only`: 사이트 접속 없이 keywords.yaml로 다시 분류만
 - `build.py` + `page_template.html` → `docs/index.html` (데이터를 페이지 안에 넣음, 더블클릭으로 열림, noindex)
 - `sources.yaml` 소스 목록, `keywords.yaml` 분류·중요도 규칙 (사용자가 메모장으로 고침)
-- `run.bat`: 수집 → 페이지 생성 → `data/`·`docs/`만 자동 커밋하고 GitHub에 push. 출력은 `logs/run.log`.
+- `notify.py`: 텔레그램 알림. 마지막 수집의 새 글 중 중요도 '높음'(최대 10건), 같은 소스 2회 연속 실패 시 실패 알림.
+  토큰·대화방은 .env(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID), 보낸 기록은 data/notify_state.json.
+  `--test` 시험 메시지, `--find-chat` 대화방 번호 찾아 .env에 기록
+- `run.bat`: 수집 → 페이지 생성 → 알림 → `data/`·`docs/`만 자동 커밋하고 GitHub에 push. 출력은 `logs/run.log`.
   `run.bat --build-only`는 사이트 접속·커밋·push 없이 페이지만
 - 공개 저장소 github.com/junnychae/policy-radar, GitHub Pages는 main 브랜치 `docs/` 폴더
   → https://junnychae.github.io/policy-radar/
