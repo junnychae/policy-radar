@@ -105,6 +105,8 @@ class Fetcher:
         except urllib.error.URLError as e:
             if isinstance(e.reason, socket.timeout):
                 raise SourceError(f"{self.timeout}초 안에 응답이 없음") from e
+            if isinstance(e.reason, socket.gaierror):
+                raise SourceError("사이트 주소를 찾을 수 없음 (주소가 틀렸거나 인터넷이 끊김)") from e
             raise SourceError(f"접속 실패 ({e.reason})") from e
         except (socket.timeout, TimeoutError) as e:
             raise SourceError(f"{self.timeout}초 안에 응답이 없음") from e
@@ -123,7 +125,7 @@ class Fetcher:
                 if "오류 코드 404" in str(e):
                     rp.parse([])  # robots.txt가 없으면 제한 없음
                 else:
-                    raise SourceError(f"robots.txt를 확인하지 못해 수집을 멈춤: {e}") from e
+                    raise SourceError(f"{e} — robots.txt를 확인하지 못해 수집하지 않음") from e
             self._robots[host] = rp
         return self._robots[host]
 
@@ -155,7 +157,34 @@ def parse_rss(body):
     return posts
 
 
-PARSERS = {"rss": parse_rss}
+HIRA_ROW = re.compile(
+    r'class="col-tit"\s*>\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>.*?class="col-date"\s*>\s*([^<]+?)\s*<',
+    re.S)
+
+
+def parse_hira(body):
+    """심평원 게시판 목록 웹페이지(1쪽). RSS가 없어 표의 제목·작성일 칸을 읽는다."""
+    text = body.decode("utf-8", "replace")
+    posts = []
+    for href, title, date in HIRA_ROW.findall(text):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(html.unescape(href)).query)
+        pgmid = (query.get("pgmid") or [""])[0]
+        scn = (query.get("brdScnBltNo") or [""])[0]
+        no = (query.get("brdBltNo") or [""])[0]
+        if not (pgmid and no and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)):
+            continue
+        posts.append({
+            "post_no": no,
+            "title": clean_title(title),
+            "published": date,
+            # pageIndex 같은 군더더기를 뺀, 늘 같은 모양의 주소
+            "url": ("https://www.hira.or.kr/bbsDummy.do?"
+                    + urllib.parse.urlencode({"pgmid": pgmid, "brdScnBltNo": scn, "brdBltNo": no})),
+        })
+    return posts
+
+
+PARSERS = {"rss": parse_rss, "hira": parse_hira}
 
 
 # ---------------------------------------------------------------- 수집
@@ -212,14 +241,15 @@ def sort_key(item):
 
 def print_summary(results, total):
     mark = {"성공": "✅", "실패": "❌"}
+    short = {"보건복지부": "복지부", "건강보험심사평가원": "심평원"}
     print()
-    print(f"{'소스':<16}{'결과':<4}{'읽은 글':>6}{'새 글':>6}  비고")
+    print(f"{'결과':<4}{'읽은 글':>6}{'새 글':>6}  소스 / 비고")
     print("-" * 64)
     for r in results:
         note = r["오류"] or " / ".join(r["경고"])
         flag = "⚠️" if r["상태"] == "성공" and r["경고"] else mark[r["상태"]]
-        name = f"{r['기관'][:5]} {r['게시판']}"
-        print(f"{name:<16}{flag:<4}{r['읽은글']:>6}{r['새글']:>6}  {note}")
+        name = f"{short.get(r['기관'], r['기관'])} {r['게시판']}"
+        print(f"{flag:<4}{r['읽은글']:>6}{r['새글']:>6}  {name}" + (f"  — {note}" if note else ""))
     print("-" * 64)
     print(f"저장된 글 전체: {total}건  →  data/items.json")
 
@@ -252,7 +282,9 @@ def main():
                 log.warning("[%s] %s", src["id"], w)
         except Exception as e:  # 한 소스의 실패가 전체를 멈추지 않게 한다
             reason = str(e) if isinstance(e, SourceError) else f"예상하지 못한 오류 ({type(e).__name__}: {e})"
-            log.error("[%s] 실패: %s (주소: %s)", src["id"], reason, src["주소"], exc_info=True)
+            # 예상한 실패는 한 줄로, 예상하지 못한 오류만 개발자용 상세 기록을 붙인다
+            log.error("[%s] 실패: %s (주소: %s)", src["id"], reason, src["주소"],
+                      exc_info=not isinstance(e, SourceError))
             r = {"id": src["id"], "기관": src["기관"], "게시판": src["게시판"],
                  "상태": "실패", "읽은글": 0, "새글": 0, "경고": [], "오류": reason}
         results.append(r)

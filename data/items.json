@@ -44,6 +44,17 @@
   "first_seen": "2026-11-26 13:21"
  },
  {
+  "id": "hira_notice:12359",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[질병군] 2026년 12월 1일 적용 일자별 수가 안내",
+  "published": "2026-11-26",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12359",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
   "id": "mohw_notice:1492660",
   "agency": "보건복지부",
   "board": "공지사항",
@@ -141,6 +152,28 @@
   "categories": [],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
+ },
+ {
+  "id": "hira_notice:12357",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「2주기 3차 암 적정성 평가」 온라인 의견수렴 안내",
+  "published": "2026-11-25",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12357",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11985",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, ‘1일 명예 진료심사평가위원장’에 서울대병원장 위촉",
+  "published": "2026-11-25",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11985",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
  },
  {
   "id": "mohw_press:1492648",
@@ -242,6 +275,72 @@
   "first_seen": "2026-11-26 13:21"
  },
  {
+  "id": "hira_notice:12356",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「건강보험 수가 구조 혁신방안」 수가 개편 온라인 설명회 개최 안내",
+  "published": "2026-11-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12356",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_notice:12355",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 고시 제2026-236호「건강보험 행위 급여ㆍ비급여 목록표 및 급여 상대가치점수」일부개정",
+  "published": "2026-11-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12355",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_notice:12354",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 고시 제2026-238호 「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
+  "published": "2026-11-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12354",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11984",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 대한의사협회와 간담회 개최",
+  "published": "2026-11-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11984",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11983",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 전남광주본부, 지역 일자리 연계한 폐의약품 수거 사업 확대",
+  "published": "2026-11-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11983",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11982",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "2023년(10차) 관상동맥우회술 평가결과 공개",
+  "published": "2026-11-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11982",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
   "id": "mohw_gosi:1492638",
   "agency": "보건복지부",
   "board": "고시",
@@ -341,6 +440,39 @@
   "first_seen": "2026-11-26 13:21"
  },
  {
+  "id": "hira_press:11981",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 「행복해지구나 이음(E) 프로젝트」 협력 확대 및 기부금 전달",
+  "published": "2026-11-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11981",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11980",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 「2026년 보건의료 빅데이터 미래포럼」 개최",
+  "published": "2026-11-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11980",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11979",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "홍승권 심평원장, 재택의료협회 추계학술대회 축사서“재택의료 성과, 데이터·평가로 뒷받침” 의지 밝혀",
+  "published": "2026-11-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11979",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
   "id": "mohw_press:1492621",
   "agency": "보건복지부",
   "board": "보도자료",
@@ -350,6 +482,17 @@
   "categories": [],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
+ },
+ {
+  "id": "hira_press:11978",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 원주 전통시장 화재 초기대응 지원",
+  "published": "2026-11-21",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11978",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
  },
  {
   "id": "mohw_gosi:1492620",
@@ -460,6 +603,50 @@
   "categories": [],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
+ },
+ {
+  "id": "hira_notice:12353",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「검체검사 위·수탁기관 계약 현황 신고」 안내 자료 게시",
+  "published": "2026-11-20",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12353",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_notice:12352",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "2026년 보건의료 빅데이터 미래포럼 개최 안내",
+  "published": "2026-11-20",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12352",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11977",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 병원·보험심사·가정 간호사회 현장 소통 간담회 개최",
+  "published": "2026-11-20",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11977",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11976",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 전북본부, 디지털 소외 없는 건강한 지역사회 위해 어르신 대상 눈높이 교육 실시",
+  "published": "2026-11-20",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11976",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
  },
  {
   "id": "mohw_notice:1492600",
@@ -627,6 +814,17 @@
   "first_seen": "2026-11-26 13:21"
  },
  {
+  "id": "hira_notice:12351",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "약제 상한금액 재평가 결과 사전열람 일정 안내",
+  "published": "2026-11-18",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12351",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
   "id": "mohw_notice:1492575",
   "agency": "보건복지부",
   "board": "공지사항",
@@ -658,6 +856,28 @@
   "categories": [],
   "importance": "보통",
   "first_seen": "2026-11-26 13:21"
+ },
+ {
+  "id": "hira_notice:12350",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "개인정보 목적 외 이용 및 제공 내역(2026.11.1.~2026.11.17.)",
+  "published": "2026-11-17",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12350",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_notice:12349",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "행정안전부 주민등록시스템 연계 서비스 일시 중지 안내",
+  "published": "2026-11-17",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12349",
+  "categories": [],
+  "importance": "보통",
+  "first_seen": "2026-11-26 13:23"
  },
  {
   "id": "mohw_notice:1492536",

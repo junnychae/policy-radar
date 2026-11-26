@@ -41,11 +41,11 @@
     게시판: 공지사항
     방식: hira
     주소: https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100
-    사용: false   # 2단계에서 켬
+    사용: true
 
   - id: hira_press
     기관: 건강보험심사평가원
     게시판: 보도자료
     방식: hira
     주소: https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100
-    사용: false   # 2단계에서 켬
+    사용: true
