@@ -56,9 +56,18 @@ def main():
     for it in items:
         src = it["id"].split(":", 1)[0]
         first_batch[src] = min(first_batch.get(src, it["first_seen"]), it["first_seen"])
+    # 내용 검토 결과: 심평원 공지처럼 이어받은 글은 원래 복지부 고시의 결과를 보여 준다
+    by_id = {it["id"]: it for it in items}
+    for it in items:
+        origin = by_id.get(it.get("review_from")) if not it.get("review") else it
+        if origin and origin.get("review"):
+            it["rv"] = origin["review"]
+            it["rvHits"] = origin.get("review_hits", [])
+            it["rvFrom"] = it is not origin
+
     for it in items:
         src = it["id"].split(":", 1)[0]
-        it["new"] = bool(last_run) and it["first_seen"] == last_run and it["first_seen"] != first_batch[src]
+        it["new"] =bool(last_run) and it["first_seen"] == last_run and it["first_seen"] != first_batch[src]
         it["source"] = src
 
     used = {c for it in items for c in it["categories"]}

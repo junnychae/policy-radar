@@ -157,6 +157,8 @@ def parse_rss(body):
             "title": clean_title(item.findtext("title")),
             "published": pub.astimezone(KST).strftime("%Y-%m-%d %H:%M"),
             "url": url,
+            # 내용 검토에만 잠깐 쓰고 저장하지 않는다
+            "summary": clean_title(item.findtext("description")),
         })
     return posts
 
@@ -311,7 +313,33 @@ def load_rules():
         "낮음": words(imp.get("낮음")),
         # 고시 이름에는 쉼표가 들어갈 수 있어 쉼표로 나누지 않는다
         "감시": words(cfg.get("감시할 고시"), split_commas=False),
+        "검토대상": words((cfg.get("내용 검토") or {}).get("대상")),
+        "우리분야": [(w.strip(), normalize(w)) for w in
+                     str((cfg.get("내용 검토") or {}).get("우리 분야") or "").split(",") if w.strip()],
+        "뭉뚱그림": words((cfg.get("내용 검토") or {}).get("뭉뚱그림 표현")),
     }
+
+
+def review_summary(title, summary, rules):
+    """내용 검토 대상 고시라면 RSS 요약을 '우리 분야' 키워드와 대조한다.
+    돌려주는 값: None(검토 대상 아님) 또는 {"result": 관련 있음/관련 없음/확인 필요, "hits": [...]}.
+    요약 문장 자체는 돌려주지 않는다 (저장하지 않기 위해)."""
+    if not any(k in normalize(title) for k in rules["검토대상"]):
+        return None
+    text = summary or ""
+    start = text.find("주요")  # '□ 주요내용', '□ 주요개정사항' 부분부터
+    part = text[start:] if start >= 0 else text
+    end = part.find("시행일")
+    if end > 0:
+        part = part[:end]
+    norm = normalize(part)
+    hits = [orig for orig, k in rules["우리분야"] if k and k in norm]
+    if hits:
+        return {"result": "관련 있음", "hits": hits}
+    vague = bool(re.search(r"\d+건", norm)) or any(k in norm for k in rules["뭉뚱그림"])
+    if start < 0 or vague or not norm:
+        return {"result": "확인 필요", "hits": []}
+    return {"result": "관련 없음", "hits": []}
 
 
 def load_watch_names():
@@ -322,10 +350,12 @@ def load_watch_names():
     return [str(v).strip() for v in ([value] if isinstance(value, str) else value) if str(v).strip()]
 
 
-def classify(title, rules):
+def classify(title, rules, review=None):
     t = normalize(title)
     cats = [name for name, kws in rules["분류"].items() if any(k in t for k in kws)]
-    if any(k in t for k in rules["감시"]) or any(k in t for k in rules["높음"]):
+    if review:  # 내용 검토 결과가 있으면 그것이 중요도를 정한다
+        importance = {"관련 있음": "높음", "관련 없음": "낮음"}.get(review["result"], "보통")
+    elif any(k in t for k in rules["감시"]) or any(k in t for k in rules["높음"]):
         importance = "높음"
     elif any(k in t for k in rules["낮음"]):
         importance = "낮음"
@@ -342,9 +372,41 @@ def apply_rules(items):
         log.error("keywords.yaml을 읽지 못해 분류를 건너뜀 (기존 분류 유지): %s", e)
         print(f"⚠️ keywords.yaml을 읽지 못해 분류를 건너뜀 (기존 분류 유지): {e}")
         return False
+    # 심평원 공지처럼 요약이 없는 글은, 제목의 고시 번호(제2026-236호)가 같은
+    # 복지부 고시의 검토 결과를 이어받는다
+    by_no = {it["notice_no"]: it for it in items.values() if it.get("notice_no") and it.get("review")}
     for it in items.values():
-        it["categories"], it["importance"] = classify(it["title"], rules)
+        review = None
+        if it.get("review"):
+            review = {"result": it["review"]}
+        else:
+            src = by_no.get(notice_no(it["title"]))
+            if src and any(k in normalize(it["title"]) for k in rules["검토대상"]):
+                review = {"result": src["review"]}
+                it["review_from"] = src["id"]
+        it["categories"], it["importance"] = classify(it["title"], rules, review)
     return True
+
+
+NOTICE_NO = re.compile(r"제\s*(\d{4})\s*-\s*(\d+)\s*호")
+
+
+def notice_no(text):
+    """'제2026 - 238호' / '제2026-238호' → '2026-238'"""
+    m = NOTICE_NO.search(text or "")
+    return f"{m.group(1)}-{m.group(2)}" if m else ""
+_RULES_CACHE = {}
+
+
+def review_rules():
+    """수집 중 내용 검토에 쓸 규칙. keywords.yaml에 문제가 있으면 검토를 건너뛴다(None)."""
+    if "rules" not in _RULES_CACHE:
+        try:
+            _RULES_CACHE["rules"] = load_rules()
+        except Exception as e:
+            log.error("keywords.yaml을 읽지 못해 내용 검토를 건너뜀: %s", e)
+            _RULES_CACHE["rules"] = None
+    return _RULES_CACHE["rules"]
 
 
 def print_classification(items, show_high=False):
@@ -388,11 +450,25 @@ def collect_source(src, fetcher, items, run_at, env):
         result["경고"].append("글이 0건으로 읽힘 (사이트 구조가 바뀌었을 수 있음)")
     result.update({k: v for k, v in info.items() if k != "읽은글"})
 
+    rules = review_rules()
     for post in posts:
         item_id = make_id(src["id"], post)
-        extra = post.get("extra") or {}
+        extra = dict(post.get("extra") or {})
+        # 내용 검토: 요약은 여기서만 쓰고 버린다. 판단 결과와 고시 번호만 남긴다
+        summary = post.pop("summary", None)
+        if summary is not None and rules:
+            rv = review_summary(post["title"], summary, rules)
+            if rv:
+                extra["review"] = rv["result"]
+                extra["review_hits"] = rv["hits"]
+                # 요약 맨 앞 '보건복지부 고시 제2026 - 238호'가 이 고시의 번호
+                no = notice_no(summary[:60])
+                if no:
+                    extra["notice_no"] = no
         old = items.get(item_id)
         if old:
+            if "review" in extra:
+                old["review_hits"] = extra.pop("review_hits")
             if old["title"] != post["title"]:
                 log.info("[%s] 제목 수정 반영: %s → %s", src["id"], old["title"], post["title"])
                 old["title"] = post["title"]
@@ -411,7 +487,7 @@ def collect_source(src, fetcher, items, run_at, env):
             "categories": [],
             "importance": "보통",
             "first_seen": run_at,
-            **{k: v for k, v in extra.items() if v},
+            **{k: v for k, v in extra.items() if v or k == "review_hits"},
         }
         result["새글"] += 1
 

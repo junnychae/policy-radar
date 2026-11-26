@@ -63,6 +63,9 @@
   .tag.due-soon { background: #fdecec; color: var(--bad); font-weight: 700; }
   .tag.closed { color: var(--low); text-decoration: line-through; }
   .tag.dates { background: #f1f5ee; color: #3f6212; }
+  .tag.rv-yes { background: #e7f6ec; color: var(--ok); font-weight: 600; }
+  .tag.rv-no { color: var(--low); }
+  .tag.rv-check { background: #fdf6e3; color: var(--warn); font-weight: 600; }
   .empty { padding: 40px; text-align: center; color: var(--muted); }
   footer { padding: 0 24px 30px; font-size: 12px; color: var(--muted); }
 
@@ -227,6 +230,17 @@
                    : left === 0 ? "오늘 의견 마감" : "의견 마감됨 (" + md + ")";
         const t = el("span", "tag " + (left < 0 ? "closed" : left <= 7 ? "due-soon" : "due"), text);
         if (it.period_start) t.title = "예고 기간 " + it.period_start + " ~ " + it.period_end;
+        tags.appendChild(t);
+      }
+      if (it.rv) {
+        // 내용 검토: RSS '주요내용' 요약을 우리 분야 키워드와 대조한 결과
+        const cls = it.rv === "관련 있음" ? "rv-yes" : it.rv === "관련 없음" ? "rv-no" : "rv-check";
+        const label = it.rv === "관련 있음" ? "내용상 관련: " + it.rvHits.join(", ")
+                    : it.rv === "관련 없음" ? "내용상 관련 없음" : "내용 확인 필요";
+        const t = el("span", "tag " + cls, label);
+        t.title = "복지부 RSS의 주요내용 요약을 keywords.yaml '우리 분야' 키워드와 대조한 결과" +
+          (it.rvFrom ? " (같은 고시번호의 복지부 고시 결과를 이어받음)" : "") +
+          (it.rv === "확인 필요" ? " — 요약이 없거나 '○건 정비'처럼 뭉뚱그려져 있어 판단할 수 없음" : "");
         tags.appendChild(t);
       }
       if (it.issued || it.effective) {
