@@ -13,6 +13,8 @@
   접속자이름: "policy-radar/0.1 (rehab clinic internal tool; daily, low-frequency)"
   요청간격_초: 1.5
   대기시간_초: 20
+  # 내 판정을 주고받는 GitHub 저장소 (이슈 우편함)
+  GitHub저장소: junnychae/policy-radar
 
 소스:
   - id: mohw_gosi

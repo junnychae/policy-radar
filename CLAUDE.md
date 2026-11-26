@@ -27,7 +27,16 @@
   - collect.py가 RSS 요약을 `data/rss_summaries.json`에 임시 보관(AI 판정 끝나면 지움)
   - Claude 앱 예약 작업 `policy-radar-ai-judging`: 매일 09:30(실제 09:41) prepare → 판정 → apply → `run.bat --after-ai`
     (`--after-ai`: 수집 없이 페이지·알림(AI가 꼭 볼 것으로 올린 새 글만 추가 발송)·커밋·push). 앱이 꺼져 있으면 다음 실행 때 돈다.
-  - run.bat은 다른 폴더에서 실행될 수 있으니 항상 전체 경로로 부른다: `cmd /c ""D:\Claude code\policy-radarun.bat" --after-ai"`
+  - run.bat은 다른 폴더에서 실행될 수 있으니 항상 전체 경로로 부른다: `cmd /c ""D:\Claude code\policy-radar
+un.bat" --after-ai"`
+- 내 판정 (토큰·서버 없이 GitHub 이슈를 우편함으로):
+  - 페이지: 확인 필요 글에 필요/불필요 버튼, 다른 칸엔 '판정 바꾸기'. 누르면 브라우저(localStorage)에 임시 저장되고 바로 칸 이동.
+    '판정 보내기 (n건)' → 제목 `[radar-feedback]` 새 이슈 화면(본문에 ```radar 블록, 한 번에 30건)이 열리고 사용자가 등록.
+  - `fetch_feedback.py`(run.bat 수집 직후): gh로 열린 이슈 중 제목이 [radar-feedback]이고 작성자가 gh 로그인 계정인 것만 읽어
+    `data/feedback.json`(글 번호, 제목, 판정, 시각, 그때의 AI 판정·추측, 검수 여부, 이슈 번호)과 judgments.json(정한주체 '나')에 합치고 이슈를 닫음. 다른 사람 이슈는 무시.
+  - `audit.py`: 주 1회(ISO 주) 필요없음에서 무작위 5건 → `data/audit.json`, 페이지에서 '검수' 표시로 확인 필요 칸에 섞임
+  - 페이지 맨 아래 주별 통계: 확인 필요 건수, 내 판정과 AI 추측 일치율, 검수에서 필요로 뒤집힌 건수
+  - 페이지를 로컬에서 시험할 때는 `.claude/launch.json`의 radar-page(127.0.0.1:8765, docs 폴더). 미리보기의 file:// 화면은 브라우저 저장소가 막혀 버튼 시험이 안 됨
 - 소스 점검 기록: `notes/source-audit.md`
 
 ## 규칙
@@ -47,7 +56,7 @@
     inbox와 요약 보관분은 apply_ai.py가 끝나면 지운다. 복지부 글 상세(/board.es)는 robots.txt 금지라 읽지 않는다.
 - 판정 기준은 `criteria.md`(기준 버전 표기), 의원 정보는 `profile.md`, 신호 단어는 `keywords.yaml`의 `판정`에 둔다.
   criteria.md와 keywords.yaml의 신호 단어는 항상 같게 유지하고, 기준을 바꾸면 버전을 올린다.
-- 규칙 판정은 AI나 사람이 정한 판정을 덮어쓰지 않는다. '감시할 고시'는 제목 신호만으로 필요없음이 되지 않는다(내용 검토 '관련 없음'은 예외).
+- **내 판정('나')은 규칙·AI보다 항상 우선한다.** 규칙 판정은 AI나 사람이 정한 판정을 덮어쓰지 않는다. '감시할 고시'는 제목 신호만으로 필요없음이 되지 않는다(내용 검토 '관련 없음'은 예외).
 - AI 판정은 사람('나') 판정을 건드리지 않는다. '감시할 고시'를 AI가 필요없음으로 내면 확인 필요로 바꾼다.
   단, 규칙의 내용 검토(RSS 요약 대조)도 '관련 없음'이면 필요없음 허용(요약·AI 둘 다 관련 없음, 2026-11-26 결정).
   비교모드에서 규칙(꼭 볼 것/필요없음)과 AI가 다르면 확인 필요로 돌린다.

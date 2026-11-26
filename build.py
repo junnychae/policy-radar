@@ -18,6 +18,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
 STATUS_FILE = os.path.join(ROOT, "data", "status.json")
 JUDGMENTS_FILE = os.path.join(ROOT, "data", "judgments.json")
+FEEDBACK_FILE = os.path.join(ROOT, "data", "feedback.json")
+AUDIT_FILE = os.path.join(ROOT, "data", "audit.json")
 SOURCES_FILE = os.path.join(ROOT, "sources.yaml")
 KEYWORDS_FILE = os.path.join(ROOT, "keywords.yaml")
 OUT_DIR = os.path.join(ROOT, "docs")  # GitHub Pages가 공개하는 폴더
@@ -35,6 +37,62 @@ def load_json(path, default):
 def load_yaml(path):
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
+
+
+def week_key(dt):
+    y, w, _ = dt.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def week_of(text):
+    """'2026-11-26 14:02' → '2026-W48'"""
+    try:
+        return week_key(datetime.strptime(text[:10], "%Y-%m-%d"))
+    except ValueError:
+        return ""
+
+
+def guess_code(j):
+    """규칙·AI 판정을 '추측' 코드로: need / not / check-need / check-not / check / none"""
+    v, reason = (j or {}).get("판정"), (j or {}).get("이유") or ""
+    if v == "꼭 볼 것":
+        return "need"
+    if v == "필요없음":
+        return "not"
+    if not v:
+        return "none"
+    if "[필요 쪽]" in reason:
+        return "check-need"
+    if "[불필요 쪽]" in reason:
+        return "check-not"
+    return "check"
+
+
+def weekly_stats(items, judgments, feedback, weeks=8):
+    """주별 통계: 확인 필요 건수, 내 판정과 AI 추측 일치율, 검수에서 필요로 뒤집힌 건수."""
+    rows = {}
+
+    def row(w):
+        return rows.setdefault(w, {"주": w, "확인필요": 0, "내판정": 0, "비교": 0, "일치": 0, "검수판정": 0, "검수뒤집힘": 0})
+
+    for it in items:
+        j = judgments.get(it["id"]) or {}
+        system = j.get("이전판정") if j.get("정한주체") == "나" else j.get("판정")
+        if system == "확인 필요":
+            row(week_of(it["first_seen"]))["확인필요"] += 1
+    side = {"필요": "need", "확인(필요 쪽)": "need", "불필요": "not", "확인(불필요 쪽)": "not"}
+    for f in feedback:
+        r = row(week_of(f.get("시각", "")))
+        r["내판정"] += 1
+        mine = "need" if f.get("판정") == "꼭 볼 것" else "not"
+        if f.get("AI추측") in side:
+            r["비교"] += 1
+            r["일치"] += side[f["AI추측"]] == mine
+        if f.get("검수"):
+            r["검수판정"] += 1
+            r["검수뒤집힘"] += mine == "need"
+    out = sorted((r for w, r in rows.items() if w), key=lambda r: r["주"], reverse=True)[:weeks]
+    return out
 
 
 def main():
@@ -60,12 +118,19 @@ def main():
     # 판정(꼭 볼 것 / 확인 필요 / 필요없음)과 한 줄 이유, 누가 정했는지
     judgments = load_json(JUDGMENTS_FILE, {})
     versions = set()
+    audit = load_json(AUDIT_FILE, {"주별": {}})
+    this_week = week_key(datetime.now(KST))
+    audit_now = set((audit["주별"].get(this_week) or {}).get("글", []))
     for it in items:
         j = judgments.get(it["id"]) or {}
         it["verdict"] = j.get("판정", "확인 필요")
         it["reason"] = j.get("이유", "아직 판정하지 않음")
         it["by"] = j.get("정한주체", "")
         it["ver"] = j.get("기준버전", "")
+        # 페이지에서 보낼 때 함께 담는 '그때의 AI 판정(추측)' 코드
+        it["guess"] = guess_code(j if it["by"] != "나" else {"판정": j.get("이전판정"), "이유": j.get("이전이유", "")})
+        # 이번 주 검수: 필요없음 글을 확인 필요 칸에 '검수' 표시로 섞어 보여 줌 (내가 정하면 빠짐)
+        it["audit"] = it["id"] in audit_now and it["by"] != "나"
         versions.add(it["ver"])
 
     for it in items:
@@ -85,6 +150,8 @@ def main():
         "status": {"lastRun": last_run, "rows": status_rows},
         "builtAt": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
         "criteriaVersion": ", ".join(sorted(v for v in versions if v)),
+        "repo": (load_yaml(SOURCES_FILE).get("공통") or {}).get("GitHub저장소", "junnychae/policy-radar"),
+        "stats": weekly_stats(items, judgments, load_json(FEEDBACK_FILE, [])),
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 

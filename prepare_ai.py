@@ -127,7 +127,7 @@ def pick_examples(inbox_titles, judgments, items):
                          "이유": j.get("이유", ""), "정한시각": j.get("정한시각", "")})
     if not pool:
         return []
-    recent = sorted(pool, key=lambda p: p.get("정한시각", ""), reverse=True)[:MAX_EXAMPLES // 2]
+    recent = sorted(pool, key=lambda p: p.get("시각") or p.get("정한시각", ""), reverse=True)[:MAX_EXAMPLES // 2]
     grams = [bigrams(t) for t in inbox_titles]
 
     def similarity(p):

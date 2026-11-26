@@ -2,6 +2,8 @@
 REM ===================================================================
 REM  Policy Radar - daily run
 REM    1) collect.py  collect new posts  -> data\
+REM       fetch_feedback.py  my judgments from GitHub issues -> data\feedback.json
+REM       audit.py           weekly random audit (5 from must-not-see)
 REM    2) build.py    make the page      -> docs\index.html
 REM    3) notify.py   Telegram alert (new must-see posts / 2 failures in a row)
 REM    4) git         commit data\ and docs\ if changed, push to GitHub
@@ -42,6 +44,10 @@ if /i "%~1"=="--after-ai" goto build
 
 "%PY%" collect.py >> logs\run.log 2>&1
 set COLLECT_RESULT=%errorlevel%
+
+REM ---- my judgments from GitHub issues ([radar-feedback], mine only) + weekly audit pick
+"%PY%" fetch_feedback.py >> logs\run.log 2>&1
+"%PY%" audit.py >> logs\run.log 2>&1
 
 :build
 "%PY%" build.py >> logs\run.log 2>&1
