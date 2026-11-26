@@ -4,13 +4,14 @@ REM  Policy Radar - daily run
 REM    1) collect.py  collect new posts  -> data\
 REM    2) build.py    make the page      -> docs\index.html
 REM    3) notify.py   Telegram alert (new must-see posts / 2 failures in a row)
-REM  Uses radar.lock (lock.py) so it never overlaps the AI judging task.
 REM    4) git         commit data\ and docs\ if changed, push to GitHub
+REM  Uses radar.lock (lock.py) so it never overlaps the AI judging task.
 REM  Run by Windows Task Scheduler once a day. Double-click also works.
 REM  Output is appended to logs\run.log
 REM
 REM  run.bat              collect + build + publish
 REM  run.bat --build-only build page only (no site access, no alert, no publish)
+REM  run.bat --after-ai   after AI judging: build + alert (new must-see only) + publish
 REM ===================================================================
 setlocal
 cd /d "%~dp0"
@@ -34,7 +35,10 @@ if errorlevel 1 (
 )
 
 set COLLECT_RESULT=0
+set "COMMIT_MSG=auto: daily collect %date%"
+if /i "%~1"=="--after-ai" set "COMMIT_MSG=auto: AI judgments %date%"
 if /i "%~1"=="--build-only" goto build
+if /i "%~1"=="--after-ai" goto build
 
 "%PY%" collect.py >> logs\run.log 2>&1
 set COLLECT_RESULT=%errorlevel%
@@ -54,7 +58,7 @@ REM ---- publish: only data\ and docs\ are committed automatically
 "%GIT%" add -- data docs >> logs\run.log 2>&1
 "%GIT%" diff --cached --quiet -- data docs
 if errorlevel 1 (
-  "%GIT%" commit -q -m "auto: daily collect %date%" -- data docs >> logs\run.log 2>&1
+  "%GIT%" commit -q -m "%COMMIT_MSG%" -- data docs >> logs\run.log 2>&1
   echo [publish] committed changes in data/docs>> logs\run.log
 ) else (
   echo [publish] no changes to commit>> logs\run.log

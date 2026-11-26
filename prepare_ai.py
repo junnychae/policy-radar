@@ -143,7 +143,7 @@ def pick_examples(inbox_titles, judgments, items):
 def main():
     sys.stdout.reconfigure(errors="replace")
     collect.setup_logging(collect.now_kst().strftime("%Y-%m-%d"))
-    if not lock.acquire("ai"):
+    if not lock.acquire("ai", 540):  # 9시 수집이 돌고 있으면 최대 9분 기다림
         print(f"[AI 준비] 다른 작업이 실행 중이라 시작하지 않음: {lock.describe()}")
         return 4
     try:

@@ -25,6 +25,8 @@
   - 내 과거 판정 예시는 `data/feedback.json` (+ 정한주체 '나')에서 최대 40건
   - `lock.py` 잠금(radar.lock): run.bat('run')과 AI 판정('ai', prepare~apply 동안)이 겹치지 않게. 3시간 지나면 자동 해제
   - collect.py가 RSS 요약을 `data/rss_summaries.json`에 임시 보관(AI 판정 끝나면 지움)
+  - Claude 앱 예약 작업 `policy-radar-ai-judging`: 매일 09:30(실제 09:41) prepare → 판정 → apply → `run.bat --after-ai`
+    (`--after-ai`: 수집 없이 페이지·알림(AI가 꼭 볼 것으로 올린 새 글만 추가 발송)·커밋·push). 앱이 꺼져 있으면 다음 실행 때 돈다.
 - 소스 점검 기록: `notes/source-audit.md`
 
 ## 규칙

@@ -4,7 +4,8 @@
 - 마지막 수집에서 새로 들어온 글 가운데 판정이 '꼭 볼 것'인 글이 있을 때만 보낸다 (최대 10건).
 - 새 글이 없으면 보내지 않는다.
 - 같은 소스가 이틀(두 번) 연속 수집에 실패하면 실패 알림을 보낸다.
-- 같은 수집 결과로 두 번 보내지 않는다 (data/notify_state.json에 기록).
+- 같은 글은 두 번 보내지 않는다 (보낸 글 번호를 data/notify_state.json에 기록).
+  9시 수집 직후 한 번, AI 판정 뒤(run.bat --after-ai) 한 번 더 실행되며, 두 번째에는 AI가 꼭 볼 것으로 올린 글만 보낸다.
 
 인증값은 .env에 둔다:  TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 
@@ -113,8 +114,8 @@ def new_items(items, status):
             and it["first_seen"] != first_batch[it["id"].split(":", 1)[0]]]
 
 
-def news_message(day, picked):
-    lines = [f"📡 수가·정책 레이더 · {day}", f"꼭 볼 것 새 글 {len(picked)}건", ""]
+def news_message(day, picked, label=""):
+    lines = [f"📡 수가·정책 레이더 · {day}{label}", f"꼭 볼 것 새 글 {len(picked)}건", ""]
     for i, it in enumerate(picked[:MAX_ITEMS], 1):
         lines.append(f"{i}. [{SHORT.get(it['agency'], it['agency'])} {it['board']}] {it['title']}")
         lines.append(it["url"])
@@ -134,26 +135,28 @@ def run():
     if not last_run:
         print("[알림] 수집 기록이 없어 보내지 않음")
         return 0
-    if state.get("마지막알림수집") == last_run:
-        print(f"[알림] 이 수집({last_run}) 결과는 이미 처리함")
-        return 0
+    first_time = state.get("마지막알림수집") != last_run  # 이 수집 결과를 처음 처리하는지
 
-    # 1) 연속 실패 세기
+    # 1) 연속 실패 세기 — 수집 한 번에 한 번만 센다
     streak = state.get("연속실패", {})
-    names = {}
-    for r in status.get("소스", []):
-        names[r["id"]] = f"{SHORT.get(r['기관'], r['기관'])} {r['게시판']}"
-        streak[r["id"]] = streak.get(r["id"], 0) + 1 if r["상태"] == "실패" else 0
-    failed_now = [(sid, n) for sid, n in streak.items() if n == FAIL_DAYS]
+    names, failed_now = {}, []
     reasons = {r["id"]: r.get("오류") or "" for r in status.get("소스", [])}
+    if first_time:
+        for r in status.get("소스", []):
+            names[r["id"]] = f"{SHORT.get(r['기관'], r['기관'])} {r['게시판']}"
+            streak[r["id"]] = streak.get(r["id"], 0) + 1 if r["상태"] == "실패" else 0
+        failed_now = [(sid, n) for sid, n in streak.items() if n == FAIL_DAYS]
 
-    # 2) 새 글 중 판정 '꼭 볼 것'
+    # 2) 새 글 중 판정 '꼭 볼 것', 아직 보내지 않은 것만
+    #    (9시 수집 직후 한 번, AI 판정 뒤 한 번 더 실행됨 → AI가 꼭 볼 것으로 올린 글만 추가로 보냄)
     judgments = load_json(JUDGMENTS_FILE, {})
-    picked = [it for it in new_items(items, status) if judgments.get(it["id"], {}).get("판정") == MUST]
+    already = set(state.get("보낸글", []))
+    picked = [it for it in new_items(items, status)
+              if judgments.get(it["id"], {}).get("판정") == MUST and it["id"] not in already]
 
     sent = []
     if picked:
-        send(env, news_message(last_run[:10], picked))
+        send(env, news_message(last_run[:10], picked, "" if first_time else " (AI 판정 추가분)"))
         sent.append(f"새 글 {len(picked)}건")
     if failed_now:
         lines = [f"⚠️ 수가·정책 레이더 · {last_run[:10]}", f"{FAIL_DAYS}번 연속 수집에 실패한 소스가 있어요.", ""]
@@ -165,6 +168,7 @@ def run():
 
     state["마지막알림수집"] = last_run
     state["연속실패"] = streak
+    state["보낸글"] = (state.get("보낸글", []) + [it["id"] for it in picked])[-500:]
     save_json(STATE_FILE, state)
     print("[알림] " + (", ".join(sent) + " 보냄" if sent else "보낼 내용 없음 (꼭 볼 것 새 글·연속 실패 없음)"))
     return 0
