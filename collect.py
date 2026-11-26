@@ -1,0 +1,275 @@
+"""수가·정책 레이더 - 수집기
+
+sources.yaml에 적힌 소스를 하나씩 읽어, 새 글을 data/items.json에 추가한다.
+- 저장하는 것: 제목, 게시일, 기관, 게시판, 분류, 중요도, 원문 링크, 처음 발견한 시각
+- 소스 하나가 실패해도 나머지는 계속 수집하고, 실패는 logs 폴더에 남긴다.
+- 실행할 때마다 robots.txt를 확인하고, 요청 사이에 정해진 간격(기본 1.5초)을 둔다.
+
+실행: python collect.py
+"""
+
+import html
+import json
+import logging
+import os
+import re
+import socket
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+import yaml
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SOURCES_FILE = os.path.join(ROOT, "sources.yaml")
+ITEMS_FILE = os.path.join(ROOT, "data", "items.json")
+STATUS_FILE = os.path.join(ROOT, "data", "status.json")
+LOG_DIR = os.path.join(ROOT, "logs")
+
+KST = timezone(timedelta(hours=9))
+log = logging.getLogger("collect")
+
+
+class SourceError(Exception):
+    """사람이 읽을 수 있는 한국어 설명을 담은 수집 실패."""
+
+
+# ---------------------------------------------------------------- 공통 도구
+
+def now_kst():
+    return datetime.now(KST)
+
+
+def setup_logging(today):
+    os.makedirs(LOG_DIR, exist_ok=True)
+    handler = logging.FileHandler(
+        os.path.join(LOG_DIR, f"collect-{today}.log"), encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s",
+                                           "%Y-%m-%d %H:%M:%S"))
+    log.addHandler(handler)
+    log.setLevel(logging.INFO)
+
+
+def load_json(path, default):
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_json_atomic(path, obj):
+    """임시 파일에 다 쓴 뒤 한 번에 바꿔치기한다. 도중에 꺼져도 기존 파일은 그대로 남는다."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def clean_title(text):
+    """기호를 두 번 풀고(&amp;quot; → "), 공백·탭을 정리한다."""
+    text = html.unescape(html.unescape(text or ""))
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+# ---------------------------------------------------------------- 사이트 접속
+
+class Fetcher:
+    """robots.txt 확인, 요청 간격, 접속자 이름을 한곳에서 관리한다."""
+
+    def __init__(self, user_agent, interval, timeout):
+        self.user_agent = user_agent
+        self.interval = interval
+        self.timeout = timeout
+        self._robots = {}
+        self._last = 0.0
+
+    def _request(self, url):
+        wait = self.interval - (time.monotonic() - self._last)
+        if wait > 0:
+            time.sleep(wait)
+        req = urllib.request.Request(url, headers={"User-Agent": self.user_agent})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            raise SourceError(f"서버가 오류 코드 {e.code}로 응답함") from e
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, socket.timeout):
+                raise SourceError(f"{self.timeout}초 안에 응답이 없음") from e
+            raise SourceError(f"접속 실패 ({e.reason})") from e
+        except (socket.timeout, TimeoutError) as e:
+            raise SourceError(f"{self.timeout}초 안에 응답이 없음") from e
+        finally:
+            self._last = time.monotonic()
+
+    def _robots_for(self, url):
+        parts = urllib.parse.urlsplit(url)
+        host = f"{parts.scheme}://{parts.netloc}"
+        if host not in self._robots:
+            rp = urllib.robotparser.RobotFileParser()
+            try:
+                text = self._request(host + "/robots.txt").decode("utf-8", "replace")
+                rp.parse(text.splitlines())
+            except SourceError as e:
+                if "오류 코드 404" in str(e):
+                    rp.parse([])  # robots.txt가 없으면 제한 없음
+                else:
+                    raise SourceError(f"robots.txt를 확인하지 못해 수집을 멈춤: {e}") from e
+            self._robots[host] = rp
+        return self._robots[host]
+
+    def get(self, url):
+        if not self._robots_for(url).can_fetch(self.user_agent, url):
+            raise SourceError("robots.txt가 이 주소의 자동 수집을 막고 있어 건너뜀")
+        return self._request(url)
+
+
+# ---------------------------------------------------------------- 읽는 방식별 해석
+
+def parse_rss(body):
+    """공식 RSS. 게시 시각(GMT)을 한국 시각으로 바꾼다."""
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError as e:
+        raise SourceError("RSS 형식이 아님 (주소나 사이트 구조가 바뀌었을 수 있음)") from e
+    posts = []
+    for item in root.iter("item"):
+        url = (item.findtext("link") or "").strip()
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+        pub = parsedate_to_datetime(item.findtext("pubDate"))
+        posts.append({
+            "post_no": (query.get("list_no") or [""])[0],
+            "title": clean_title(item.findtext("title")),
+            "published": pub.astimezone(KST).strftime("%Y-%m-%d %H:%M"),
+            "url": url,
+        })
+    return posts
+
+
+PARSERS = {"rss": parse_rss}
+
+
+# ---------------------------------------------------------------- 수집
+
+def make_id(source_id, post):
+    if post["post_no"]:
+        return f"{source_id}:{post['post_no']}"
+    return f"{source_id}:url:{post['url']}"
+
+
+def collect_source(src, fetcher, items, run_at):
+    result = {"id": src["id"], "기관": src["기관"], "게시판": src["게시판"],
+              "상태": "성공", "읽은글": 0, "새글": 0, "경고": [], "오류": None}
+    parser = PARSERS.get(src["방식"])
+    if parser is None:
+        raise SourceError(f"알 수 없는 읽는 방식: {src['방식']}")
+
+    had_before = any(k.startswith(src["id"] + ":") for k in items)
+    posts = parser(fetcher.get(src["주소"]))
+    result["읽은글"] = len(posts)
+    if not posts:
+        result["경고"].append("글이 0건으로 읽힘 (사이트 구조가 바뀌었을 수 있음)")
+
+    for post in posts:
+        item_id = make_id(src["id"], post)
+        old = items.get(item_id)
+        if old:
+            if old["title"] != post["title"]:
+                log.info("[%s] 제목 수정 반영: %s → %s", src["id"], old["title"], post["title"])
+                old["title"] = post["title"]
+            continue
+        items[item_id] = {
+            "id": item_id,
+            "agency": src["기관"],
+            "board": src["게시판"],
+            "title": post["title"],
+            "published": post["published"],
+            "url": post["url"],
+            "categories": [],
+            "importance": "보통",
+            "first_seen": run_at,
+        }
+        result["새글"] += 1
+
+    if had_before and posts and result["새글"] == len(posts) and src["방식"] != "rss":
+        result["경고"].append(f"읽은 {len(posts)}건이 모두 새 글 — 그 사이 놓친 글이 있을 수 있음")
+    return result
+
+
+def sort_key(item):
+    no = item["id"].rsplit(":", 1)[-1]
+    return (item["published"][:10], item["published"], int(no) if no.isdigit() else 0)
+
+
+def print_summary(results, total):
+    mark = {"성공": "✅", "실패": "❌"}
+    print()
+    print(f"{'소스':<16}{'결과':<4}{'읽은 글':>6}{'새 글':>6}  비고")
+    print("-" * 64)
+    for r in results:
+        note = r["오류"] or " / ".join(r["경고"])
+        flag = "⚠️" if r["상태"] == "성공" and r["경고"] else mark[r["상태"]]
+        name = f"{r['기관'][:5]} {r['게시판']}"
+        print(f"{name:<16}{flag:<4}{r['읽은글']:>6}{r['새글']:>6}  {note}")
+    print("-" * 64)
+    print(f"저장된 글 전체: {total}건  →  data/items.json")
+
+
+def main():
+    sys.stdout.reconfigure(errors="replace")
+    started = now_kst()
+    run_at = started.strftime("%Y-%m-%d %H:%M")
+    setup_logging(started.strftime("%Y-%m-%d"))
+    log.info("===== 수집 시작 =====")
+
+    with open(SOURCES_FILE, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    common = cfg.get("공통", {})
+    fetcher = Fetcher(common.get("접속자이름", "policy-radar"),
+                      float(common.get("요청간격_초", 1.5)),
+                      float(common.get("대기시간_초", 20)))
+
+    items = {it["id"]: it for it in load_json(ITEMS_FILE, [])}
+    prev_status = load_json(STATUS_FILE, {})
+
+    results = []
+    for src in cfg["소스"]:
+        if not src.get("사용", True):
+            continue
+        try:
+            r = collect_source(src, fetcher, items, run_at)
+            log.info("[%s] 성공: 읽은 글 %d건, 새 글 %d건", src["id"], r["읽은글"], r["새글"])
+            for w in r["경고"]:
+                log.warning("[%s] %s", src["id"], w)
+        except Exception as e:  # 한 소스의 실패가 전체를 멈추지 않게 한다
+            reason = str(e) if isinstance(e, SourceError) else f"예상하지 못한 오류 ({type(e).__name__}: {e})"
+            log.error("[%s] 실패: %s (주소: %s)", src["id"], reason, src["주소"], exc_info=True)
+            r = {"id": src["id"], "기관": src["기관"], "게시판": src["게시판"],
+                 "상태": "실패", "읽은글": 0, "새글": 0, "경고": [], "오류": reason}
+        results.append(r)
+
+    ordered = sorted(items.values(), key=sort_key, reverse=True)
+    save_json_atomic(ITEMS_FILE, ordered)
+    save_json_atomic(STATUS_FILE, {
+        "마지막수집": run_at,
+        "최초수집": prev_status.get("최초수집", run_at),
+        "소스": results,
+    })
+    log.info("===== 수집 끝: 저장된 글 %d건 =====", len(ordered))
+    print_summary(results, len(ordered))
+
+    # 모든 소스가 실패했을 때만 '실패'로 끝낸다 (자동 실행 기록에서 알아보기 쉽게)
+    return 1 if results and all(r["상태"] == "실패" for r in results) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
