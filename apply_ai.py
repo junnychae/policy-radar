@@ -6,6 +6,7 @@ AI가 쓴 data/ai_outbox.json을 검사해 data/judgments.json에 합친다.
 - 형식이 틀린 항목, inbox에 없던 글 번호는 버리고 로그(logs/apply_ai-날짜.log)에 남긴다.
 - 내가 정한 판정(정한주체 '나')이 있는 글은 건드리지 않는다.
 - '감시할 고시' 글이 '필요없음'으로 오면 '확인 필요'로 바꾼다.
+  단, 규칙의 내용 검토(복지부 RSS 요약 대조)도 '관련 없음'이었으면 필요없음을 허용한다 (실장님 결정 2026-11-26).
 - 비교모드(처음 2주)에서 규칙이 꼭 볼 것/필요없음으로 정했던 글을 AI가 다르게 보면 '확인 필요'로 돌린다.
 - 끝나면 ai_inbox.json을 지우고, 잠금(radar.lock, 'ai')을 푼다. 반영한 글의 RSS 요약 임시 보관분도 지운다.
 
@@ -59,6 +60,17 @@ def check(entry, inbox_ids):
     return None
 
 
+def summary_says_unrelated(item, items):
+    """규칙의 '내용 검토'(복지부 RSS 요약 대조)가 이 글을 '관련 없음'으로 봤는지.
+    심평원 공지처럼 같은 고시 번호의 복지부 고시 결과를 이어받은 경우도 포함."""
+    if not item:
+        return False
+    if item.get("review"):
+        return item["review"] == "관련 없음"
+    origin = items.get(item.get("review_from") or "")
+    return bool(origin) and origin.get("review") == "관련 없음"
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     setup_log()
@@ -87,8 +99,9 @@ def main():
     now = collect.now_kst().strftime("%Y-%m-%d %H:%M")
     version = inbox.get("기준버전") or collect.criteria_version()
     compare = bool(inbox.get("비교모드"))
+    items = {it["id"]: it for it in collect.load_json(collect.ITEMS_FILE, [])}
     stats = {"반영": 0, "버림": 0, "내 판정이라 건너뜀": 0, "감시할 고시라 확인 필요로": 0,
-             "규칙과 달라 확인 필요로": 0, "중복": 0}
+             "감시할 고시지만 요약·AI 모두 관련 없음": 0, "규칙과 달라 확인 필요로": 0, "중복": 0}
     seen = set()
     applied = []
 
@@ -112,9 +125,14 @@ def main():
         ai_verdict, reason = entry["판정"], entry["이유"].strip()
         verdict = ai_verdict
         if verdict == "필요없음" and sent[gid].get("감시할고시"):
-            verdict = "확인 필요"
-            reason = f"감시할 고시라 확인으로 올림 · AI: {reason}"
-            stats["감시할 고시라 확인 필요로"] += 1
+            if summary_says_unrelated(items.get(gid), items):
+                # 실장님 결정(2026-11-26): 고시 요약 대조(규칙)와 AI가 모두 관련 없다고 보면 필요없음 허용
+                reason = f"요약·AI 모두 관련 없음 · AI: {reason}"
+                stats["감시할 고시지만 요약·AI 모두 관련 없음"] += 1
+            else:
+                verdict = "확인 필요"
+                reason = f"감시할 고시라 확인으로 올림 · AI: {reason}"
+                stats["감시할 고시라 확인 필요로"] += 1
         rule_verdict = old.get("판정") if old.get("정한주체") == "규칙" else None
         if compare and rule_verdict in ("꼭 볼 것", "필요없음") and ai_verdict != rule_verdict and verdict != "확인 필요":
             reason = f"규칙({rule_verdict})·AI({ai_verdict})가 달라 확인 · AI: {entry['이유'].strip()}"
