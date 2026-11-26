@@ -1,0 +1,51 @@
+# 수집할 소스 목록
+#
+# 항목 설명
+#   id      : 소스의 짧은 영문 이름. 글 고유 번호 앞에 붙음 (바꾸면 같은 글이 새 글로 다시 들어오니 바꾸지 말 것)
+#   기관    : 화면에 보일 기관 이름
+#   게시판  : 화면에 보일 게시판 이름
+#   방식    : rss  = 공식 RSS로 읽기
+#             hira = 심평원 게시판 목록 웹페이지 1쪽 읽기
+#   주소    : 읽어 올 주소
+#   사용    : false로 바꾸면 그 소스는 잠시 쉬게 됨
+
+공통:
+  접속자이름: "policy-radar/0.1 (rehab clinic internal tool; daily, low-frequency)"
+  요청간격_초: 1.5
+  대기시간_초: 20
+
+소스:
+  - id: mohw_gosi
+    기관: 보건복지부
+    게시판: 고시
+    방식: rss
+    주소: https://mohw.go.kr/rss/board.es?mid=a10409020000&update=&cg_code=&bid=0026
+    사용: true
+
+  - id: mohw_press
+    기관: 보건복지부
+    게시판: 보도자료
+    방식: rss
+    주소: https://mohw.go.kr/rss/board.es?mid=a10503000000&bid=0027&info
+    사용: true
+
+  - id: mohw_notice
+    기관: 보건복지부
+    게시판: 공지사항
+    방식: rss
+    주소: https://mohw.go.kr/rss/board.es?mid=a10501010000&bid=0003&cg_code=C01&info
+    사용: true
+
+  - id: hira_notice
+    기관: 건강보험심사평가원
+    게시판: 공지사항
+    방식: hira
+    주소: https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100
+    사용: true
+
+  - id: hira_press
+    기관: 건강보험심사평가원
+    게시판: 보도자료
+    방식: hira
+    주소: https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100
+    사용: true
