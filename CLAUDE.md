@@ -4,6 +4,16 @@
 보건복지부·건강보험심사평가원(심평원) 등 공식 사이트에 올라오는 수가·급여기준·정책 관련 새 글을
 매일 자동으로 모아, 한 페이지에서 날짜순으로 보고 검색하고 걸러 볼 수 있게 한다.
 
+## 구성과 실행
+
+- `collect.py` 수집 (+ 분류) → `data/items.json`, `data/status.json`, `logs/collect-날짜.log`
+  - `python collect.py --classify-only`: 사이트 접속 없이 keywords.yaml로 다시 분류만
+- `build.py` + `page_template.html` → `index.html` (데이터를 페이지 안에 넣음, 더블클릭으로 열림)
+- `sources.yaml` 소스 목록, `keywords.yaml` 분류·중요도 규칙 (사용자가 메모장으로 고침)
+- `run.bat`: 수집 → 페이지 생성. 출력은 `logs/run.log`. `run.bat --build-only`는 사이트 접속 없이 페이지만
+- 윈도우 작업 스케줄러 작업 `PolicyRadar`: 매일 09:00 run.bat 실행 (꺼져 있었으면 켜진 뒤 실행, 일반 권한)
+- 소스 점검 기록: `notes/source-audit.md`
+
 ## 규칙
 
 - 사용자에게는 항상 한국어로, 전문용어는 풀어서 설명한다.
