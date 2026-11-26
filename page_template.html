@@ -59,6 +59,10 @@
   .tag.imp-high { background: var(--high-bg); color: var(--high); font-weight: 600; }
   .tag.imp-low { color: var(--low); }
   .tag.new { background: var(--new); color: #fff; font-weight: 600; }
+  .tag.due { background: #e8f0fd; color: var(--accent); font-weight: 600; }
+  .tag.due-soon { background: #fdecec; color: var(--bad); font-weight: 700; }
+  .tag.closed { color: var(--low); text-decoration: line-through; }
+  .tag.dates { background: #f1f5ee; color: #3f6212; }
   .empty { padding: 40px; text-align: center; color: var(--muted); }
   footer { padding: 0 24px 30px; font-size: 12px; color: var(--muted); }
 
@@ -90,6 +94,7 @@
     <option value="">전체 기간</option>
     <option value="7">최근 7일</option>
     <option value="30">최근 30일</option>
+    <option value="open">의견 제출 중 (마감 빠른 순)</option>
   </select>
   <button type="button" id="reset">초기화</button>
   <span class="count" id="count"></span>
@@ -104,7 +109,21 @@
   "use strict";
   const DATA = JSON.parse(document.getElementById("data").textContent);
   const $ = (id) => document.getElementById(id);
-  const SHORT = { "보건복지부": "복지부", "건강보험심사평가원": "심평원" };
+  const SHORT = {
+    "보건복지부": "복지부", "건강보험심사평가원": "심평원", "국민참여입법센터": "입법센터",
+    "국토교통부": "국토부", "고용노동부": "노동부", "금융위원회": "금융위"
+  };
+  const short = (a) => SHORT[a] || a;
+
+  // 오늘(이 컴퓨터 기준) 날짜와 남은 날 계산
+  const pad = (n) => String(n).padStart(2, "0");
+  const ymd = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const TODAY = ymd(new Date());
+  function daysLeft(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const [ty, tm, td] = TODAY.split("-").map(Number);
+    return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
+  }
 
   // 검색용 글자 정리: 가운뎃점 통일, 띄어쓰기 무시, 영문 대소문자 무시
   const norm = (s) => s.replace(/[ㆍ・]/g, "·").replace(/\s+/g, "").toLowerCase();
@@ -148,8 +167,7 @@
   function cutoff(days) {
     const d = new Date();
     d.setDate(d.getDate() - Number(days) + 1);  // 오늘 포함 N일
-    const p = (n) => String(n).padStart(2, "0");
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    return ymd(d);
   }
 
   function safeUrl(u) {
@@ -160,14 +178,18 @@
     const q = norm($("q").value.trim());
     const src = $("source").value, cat = $("category").value;
     const imp = $("importance").value, period = $("period").value;
-    const from = period ? cutoff(period) : "";
+    const openOnly = period === "open";
+    const from = period && !openOnly ? cutoff(period) : "";
 
     const shown = items.filter((it) =>
       (!q || it._q.includes(q)) &&
       (!src || it.source === src) &&
       (!cat || it.categories.includes(cat)) &&
       (!imp || (imp === "높음+보통" ? it.importance !== "낮음" : it.importance === imp)) &&
-      (!from || it.published.slice(0, 10) >= from));
+      (!from || it.published.slice(0, 10) >= from) &&
+      (!openOnly || (it.period_end && it.period_end >= TODAY)));
+    // '의견 제출 중'을 고르면 마감이 빠른 순서로 보여 준다
+    if (openOnly) shown.sort((a, b) => a.period_end.localeCompare(b.period_end));
 
     const list = $("list");
     list.replaceChildren();
@@ -179,14 +201,14 @@
 
     let lastDay = null;
     for (const it of shown) {
-      const day = it.published.slice(0, 10);
+      const day = openOnly ? "의견 마감 " + it.period_end : it.published.slice(0, 10);
       if (day !== lastDay) {
         list.appendChild(el("div", "day", day));
         lastDay = day;
       }
       const row = el("div", "row" + (it.importance === "높음" ? " high" : it.importance === "낮음" ? " low" : ""));
       row.appendChild(el("span", "time", it.published.length > 10 ? it.published.slice(11) : ""));
-      row.appendChild(el("span", "src", srcName[it.source] || (it.agency + " " + it.board)));
+      row.appendChild(el("span", "src", short(it.agency) + " " + it.board));
       const t = el("span", "title");
       const a = el("a", null, it.title);
       a.href = safeUrl(it.url);
@@ -197,6 +219,22 @@
 
       const tags = el("div", "tags");
       if (it.new) tags.appendChild(el("span", "tag new", "새 글"));
+      if (it.period_end) {
+        // 입법·행정예고: 의견 제출 마감까지 남은 날
+        const left = daysLeft(it.period_end);
+        const md = it.period_end.slice(5).replace("-", ".");
+        const text = left > 0 ? "의견 마감 D-" + left + " (" + md + ")"
+                   : left === 0 ? "오늘 의견 마감" : "의견 마감됨 (" + md + ")";
+        const t = el("span", "tag " + (left < 0 ? "closed" : left <= 7 ? "due-soon" : "due"), text);
+        if (it.period_start) t.title = "예고 기간 " + it.period_start + " ~ " + it.period_end;
+        tags.appendChild(t);
+      }
+      if (it.issued || it.effective) {
+        // 법제처 행정규칙: 발령일·시행일
+        tags.appendChild(el("span", "tag dates",
+          (it.issued ? "발령 " + it.issued : "") + (it.issued && it.effective ? " · " : "") +
+          (it.effective ? "시행 " + it.effective : "")));
+      }
       if (it.importance !== "보통") {
         tags.appendChild(el("span", "tag " + (it.importance === "높음" ? "imp-high" : "imp-low"), "중요도 " + it.importance));
       }
