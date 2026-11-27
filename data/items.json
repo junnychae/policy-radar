@@ -1,5 +1,140 @@
 [
  {
+  "id": "mohw_gosi:1492683",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「요양급여의 적용기준 및 방법에 관한 세부사항(약제)」 일부개정 안내",
+  "published": "2026-11-26 18:00",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492683&act=view",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-11-27 09:00",
+  "review": "확인 필요",
+  "review_hits": [],
+  "notice_no": "2026-242"
+ },
+ {
+  "id": "mohw_gosi:1492682",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「보건복지부 교육훈련 및 승진반영제도 운영기준」 일부개정",
+  "published": "2026-11-26 17:55",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492682&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492681",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "정은경 장관, 그냥드림과 우체국 협업한 찾아가는 서비스 운영 점검",
+  "published": "2026-11-26 15:44",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492681&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492680",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "2027년 비급여 보고·공개항목 확대 등 비급여 관리방안 논의",
+  "published": "2026-11-26 15:44",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492680&act=view",
+  "categories": [
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492679",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「요양급여비용 청구방법，심사청구서·명세서서식 및 작성요령」 일부개정 안내",
+  "published": "2026-11-26 14:59",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492679&act=view",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492675",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "“참여자의 의지와 역량에 맞게” 맞춤형 자활 2차 시범사업 설명회 개최",
+  "published": "2026-11-26 14:08",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492675&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492674",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "지역·필수·공공의료 강화 위한 공공보건의료기관 협력 방안 논의",
+  "published": "2026-11-26 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492674&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492673",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "숙의(熟議) 거친 의료혁신 시민패널 84%, “연명의료 유보 중단 시점 말기까지 확대 필요”",
+  "published": "2026-11-26 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492673&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492672",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "‘꿈의 시작, 내일을 심다!’ 제19회 드림스타트 사업보고대회",
+  "published": "2026-11-26 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492672&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492671",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "지역·필수의료 강화부터 존엄한 임종까지, 의료혁신위, 대정부 권고안 마련",
+  "published": "2026-11-26 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492671&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
+  "id": "mohw_press:1492670",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "AI 시대 보건의료데이터의 윤리적 활용 방안 논의 제9회 국가생명윤리포럼 개최",
+  "published": "2026-11-26 14:04",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492670&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
+ },
+ {
   "id": "mohw_press:1492669",
   "agency": "보건복지부",
   "board": "보도자료",
@@ -72,6 +207,18 @@
    "수가·상대가치"
   ],
   "first_seen": "2026-11-26 13:23"
+ },
+ {
+  "id": "hira_press:11986",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "「제14회 범정부 공공데이터‧AI 활용 창업경진대회」 심평원 발굴 스타트업 2팀 대통령상, 국무총리상 수상",
+  "published": "2026-11-26",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11986",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
  },
  {
   "id": "mohw_notice:1492660",
@@ -1306,6 +1453,18 @@
   "first_seen": "2026-11-26 14:02",
   "period_start": "2026-11-16",
   "period_end": "2026-12-28"
+ },
+ {
+  "id": "hira_notice:12348",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "검체검사 위·수탁 제도 개편 관련 온라인 설명회 자료 게시",
+  "published": "2026-11-16",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12348",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-27 09:00"
  },
  {
   "id": "mohw_notice:1492536",
