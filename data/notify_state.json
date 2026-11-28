@@ -1,16 +1,20 @@
 {
- "마지막알림수집": "2026-11-27 09:00",
+ "마지막알림수집": "2026-11-28 09:00",
  "연속실패": {
   "mohw_gosi": 0,
   "mohw_press": 0,
   "mohw_notice": 0,
   "hira_notice": 0,
   "hira_press": 0,
-  "lawmaking_ogLmPp": 1,
-  "lawmaking_ptcpAdmPp": 1
+  "lawmaking_ogLmPp": 0,
+  "lawmaking_ptcpAdmPp": 0
  },
  "보낸글": [
   "mohw_press:1492680",
-  "mohw_gosi:1492679"
+  "mohw_gosi:1492679",
+  "mohw_press:1492694",
+  "mohw_press:1492688",
+  "hira_notice:12365",
+  "hira_notice:12364"
  ]
 }
