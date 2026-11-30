@@ -1,5 +1,45 @@
 [
  {
+  "id": "mohw_press:1492704",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "국민 삶 바꾼 보건복지부 우수 정책 제3회 ‘힘이 되는 평생 친구상’ 시상",
+  "published": "2026-11-30 06:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492704&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-30 09:00"
+ },
+ {
+  "id": "lawmaking_ptcpAdmPp:47848",
+  "agency": "보건복지부",
+  "board": "행정예고",
+  "title": "요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령 고시 일부개정안 행정예고",
+  "published": "2026-11-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/47848",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-11-30 09:00",
+  "period_start": "2026-11-30",
+  "period_end": "2026-12-21"
+ },
+ {
+  "id": "lawmaking_ptcpAdmPp:47846",
+  "agency": "보건복지부",
+  "board": "행정예고",
+  "title": "유전자변형생물체의 국가간 이동 등에 관한 통합고시안 행정예고",
+  "published": "2026-11-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/47846",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-11-30 09:00",
+  "period_start": "2026-11-30",
+  "period_end": "2026-12-19"
+ },
+ {
   "id": "mohw_press:1492698",
   "agency": "보건복지부",
   "board": "보도자료",
