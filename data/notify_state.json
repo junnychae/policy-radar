@@ -1,5 +1,5 @@
 {
- "마지막알림수집": "2026-11-30 09:00",
+ "마지막알림수집": "2026-12-01 09:00",
  "연속실패": {
   "mohw_gosi": 0,
   "mohw_press": 0,
@@ -20,6 +20,7 @@
   "lawmaking_ogLmPp:89624",
   "lawmaking_ogLmPp:89622",
   "lawmaking_ogLmPp:89620",
-  "lawmaking_ptcpAdmPp:47848"
+  "lawmaking_ptcpAdmPp:47848",
+  "mohw_gosi:1492723"
  ]
 }
