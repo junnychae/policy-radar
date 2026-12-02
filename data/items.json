@@ -1,5 +1,185 @@
 [
  {
+  "id": "mohw_notice:1492755",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "[2026-22호] 민간자격 등록폐지 공고",
+  "published": "2026-12-01 20:11",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492755&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492754",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "제8차 국민연금기금운용위원회 개최",
+  "published": "2026-12-01 17:43",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492754&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_notice:1492753",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "장애물 없는 생활환경(BF) 인증기관 지정 공고",
+  "published": "2026-12-01 17:17",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492753&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492748",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "화장품 수출 시장 동향·규제·평가 정보 AI 기반 플랫폼에서 한눈에 확인",
+  "published": "2026-12-01 15:52",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492748&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492747",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "“기부로 바꾸는 행복한 내일” 연말연시 나눔에 함께해 주세요",
+  "published": "2026-12-01 15:51",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492747&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_notice:1492744",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "첨단재생의료실시기관 지정 현황 알림('26.11월 기준)",
+  "published": "2026-12-01 13:36",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492744&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492743",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "신속한 피해자 보호와 접수 부담 최소화 등 성희롱·성폭력 방지 우수사례 공유",
+  "published": "2026-12-01 13:10",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492743&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492742",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "정신응급 대응부터 퇴원 후 관리까지, 정신건강 관리체계 강화",
+  "published": "2026-12-01 11:10",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492742&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_notice:1492741",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "「장기요양 재택자립훈련 시범사업」지침 공고",
+  "published": "2026-12-01 11:04",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492741&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492740",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "장애에 대한 이해와 존중, 일상 속 변화로 이끈다",
+  "published": "2026-12-01 10:38",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492740&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492739",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "거동 불편한 중증장애인 집에서 재활치료 받도록 ‘방문재활 서비스’ 신규 도입",
+  "published": "2026-12-01 10:38",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492739&act=view",
+  "categories": [
+   "재활·통증 치료"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_notice:1492738",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "보건복지부×메가스터디 2027년 도약ON 학습지원사업 선발 신청 공고",
+  "published": "2026-12-01 10:31",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492738&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492737",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "장애인 건강 주치의 4단계 시범사업 지침 안내",
+  "published": "2026-12-01 09:56",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492737&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_press:1492736",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "미래 의료환경 대비, 의료 AI·의료데이터 활용 성과 공유 및 활성화 위한 협력 방안 논의",
+  "published": "2026-12-01 09:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492736&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492735",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「상급종합병원 구조전환 지원사업」지침 개정",
+  "published": "2026-12-01 09:34",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492735&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:89732",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -84,6 +264,78 @@
   "period_end": "2026-12-21"
  },
  {
+  "id": "hira_notice:12387",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "검체검사 위·수탁 제도 개편 관련 온라인 설명회 자료 게시 (질의응답 추가)",
+  "published": "2026-12-01",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12387",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "hira_notice:12386",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[보건복지부 공고 제2026 – 929호] 「중증근육성희귀질환 전문요양병원 건강보험 시범사업」 참여기관 선정 결과 안내",
+  "published": "2026-12-01",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12386",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "hira_notice:12385",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[치료재료] 고시 제2026-245호「치료재료 급여.비급여 목록 및 급여상한금액표」 일부개정",
+  "published": "2026-12-01",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12385",
+  "categories": [
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "hira_notice:12384",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위 및 치료재료] 고시 제2026-247호 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정",
+  "published": "2026-12-01",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12384",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "hira_notice:12383",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위 및 치료재료] 고시 제2026-246호 「선별급여 지정 및 실시 등에 관한 기준」 일부개정",
+  "published": "2026-12-01",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12383",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
+  "id": "hira_notice:12382",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "건강e음 앱 내 ‘나의 건강수첩’ 메뉴 서비스 통합 안내",
+  "published": "2026-12-01",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12382",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
+ },
+ {
   "id": "mohw_gosi:1492732",
   "agency": "보건복지부",
   "board": "고시",
@@ -120,6 +372,18 @@
    "비급여·관리급여"
   ],
   "first_seen": "2026-12-01 09:00"
+ },
+ {
+  "id": "mohw_notice:1492729",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 제55회 보건의 날 기념 보건분야 숨은 유공자 공개추천 공고",
+  "published": "2026-11-30 17:25",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492729&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-02 09:00"
  },
  {
   "id": "mohw_gosi:1492728",
@@ -351,7 +615,7 @@
   "id": "hira_notice:12381",
   "agency": "건강보험심사평가원",
   "board": "공지사항",
-  "title": "[행위] 의·치과 수가파일('26.12.1.)_비유전성 유전자검사 등 안내",
+  "title": "[행위] 의·치과 수가파일('26.12.1.)_비유전성 유전자검사 등 안내_26.12.1. 3P40' 수정",
   "published": "2026-11-30",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12381",
   "categories": [
@@ -363,7 +627,7 @@
   "id": "hira_notice:12380",
   "agency": "건강보험심사평가원",
   "board": "공지사항",
-  "title": "2027년(13차) 만성폐쇄성폐질환 적정성평가 세부시행계획 및 가감지급계획 안내",
+  "title": "(수정) 2027년(13차) 만성폐쇄성폐질환 적정성평가 세부시행계획 및 가감지급계획 안내",
   "published": "2026-11-30",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12380",
   "categories": [
@@ -375,7 +639,7 @@
   "id": "hira_notice:12379",
   "agency": "건강보험심사평가원",
   "board": "공지사항",
-  "title": "2027년(14차) 천식 적정성 평가 세부시행계획 안내",
+  "title": "(수정) 2027년(14차) 천식 적정성 평가 세부시행계획 안내",
   "published": "2026-11-30",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12379",
   "categories": [
