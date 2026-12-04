@@ -1,5 +1,57 @@
 [
  {
+  "id": "lawmaking_ogLmPp:89768",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "녹색건축물 조성 지원법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-04",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89768",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-04 09:00",
+  "period_start": "2026-12-04",
+  "period_end": "2027-01-13"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89766",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "제로에너지건축물 인증에 관한 규칙 일부개정령안 입법예고",
+  "published": "2026-12-04",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89766",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-04 09:00",
+  "period_start": "2026-12-04",
+  "period_end": "2026-12-22"
+ },
+ {
+  "id": "mohw_press:1492787",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "내년 노인일자리 130만 개로 올해보다 14.8만 개 늘어, 역대 최대규모 증가",
+  "published": "2026-12-03 15:38",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492787&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-04 09:00"
+ },
+ {
+  "id": "mohw_press:1492782",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "글로벌 제약사 수준의 AI 신약개발과 제조 혁신 역량 확보 위해 발전 방향 모색",
+  "published": "2026-12-03 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492782&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-04 09:00"
+ },
+ {
   "id": "mohw_press:1492780",
   "agency": "보건복지부",
   "board": "보도자료",
@@ -136,6 +188,42 @@
   "first_seen": "2026-12-03 13:15",
   "period_start": "2026-12-03",
   "period_end": "2027-01-12"
+ },
+ {
+  "id": "hira_notice:12395",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[청구방법] 고시 제2026-249호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정",
+  "published": "2026-12-03",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12395",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-12-04 09:00"
+ },
+ {
+  "id": "hira_notice:12394",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 고시 제2026 - 243호 「본인일부부담금 산정특례에 관한 기준」일부개정",
+  "published": "2026-12-03",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12394",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-04 09:00"
+ },
+ {
+  "id": "hira_press:11997",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "2026년 제12차 약제급여평가위원회 심의결과 공개",
+  "published": "2026-12-03",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11997",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-04 09:00"
  },
  {
   "id": "mohw_notice:1492767",
