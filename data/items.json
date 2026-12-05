@@ -1,5 +1,97 @@
 [
  {
+  "id": "mohw_press:1492800",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "어디서나 안심하고 치료받는 공공보건의료체계 구축 위한 중장기 계획 수립",
+  "published": "2026-12-04 18:11",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492800&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492798",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
+  "published": "2026-12-04 17:11",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492798&act=view",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-05 09:00",
+  "review": "관련 없음",
+  "review_hits": [],
+  "notice_no": "2026-252"
+ },
+ {
+  "id": "mohw_gosi:1492796",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수 정정고시",
+  "published": "2026-12-04 14:26",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492796&act=view",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-05 09:00",
+  "review": "관련 없음",
+  "review_hits": [],
+  "notice_no": "2026-251"
+ },
+ {
+  "id": "mohw_press:1492795",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "의료서비스 이용 기록 없는 6세 이하 아동 61,701명 조사 완료",
+  "published": "2026-12-04 13:30",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492795&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
+  "id": "mohw_press:1492794",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "캄보디아 재활의료서비스 기반 강화 위한 국내 역량 전수, 작업·언어재활까지 영역 넓혔다",
+  "published": "2026-12-04 13:29",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492794&act=view",
+  "categories": [
+   "재활·통증 치료"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
+  "id": "mohw_press:1492790",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "정신응급 상황에 제때 치료받도록 급성기 집중치료병상 1,115개로 확대",
+  "published": "2026-12-04 10:33",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492790&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
+  "id": "mohw_press:1492789",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "한·중·일 3국 보건의료·고령화 관련 현안 공유 및 협력방안 논의",
+  "published": "2026-12-04 10:32",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492789&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:89768",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -26,6 +118,68 @@
   "first_seen": "2026-12-04 09:00",
   "period_start": "2026-12-04",
   "period_end": "2026-12-22"
+ },
+ {
+  "id": "hira_notice:12399",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 의·치과 수가파일('27.1.1.)_제2장 검사료 상대가치조정 및 검체검사 위·수탁 제도 개편 관련 수가 신설·변경·삭제 안내 등",
+  "published": "2026-12-04",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12399",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
+  "id": "hira_notice:12398",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 고시 제2026-252호 「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
+  "published": "2026-12-04",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12398",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-05 09:00",
+  "review_from": "mohw_gosi:1492798"
+ },
+ {
+  "id": "hira_notice:12397",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 의·치과,한방,약국 수가파일('27.1.1.)_수가구조혁신방안 및 2027년 점수당 단가 관련 수가 신설·변경·삭제 안내",
+  "published": "2026-12-04",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12397",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
+  "id": "hira_notice:12396",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "(전산개발) 「도수치료 관리시스템」 개정 관련 API 개발가이드(수정) 및 사용자 매뉴얼 안내",
+  "published": "2026-12-04",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12396",
+  "categories": [
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-05 09:00"
+ },
+ {
+  "id": "hira_press:11998",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 「2026년 보건의료 빅데이터 미래포럼」 성료",
+  "published": "2026-12-04",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11998",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-05 09:00"
  },
  {
   "id": "mohw_press:1492787",
