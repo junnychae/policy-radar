@@ -1,5 +1,83 @@
 [
  {
+  "id": "mohw_press:1492814",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "변화하는 자살 위험에 선제 대응, 지역 중심 자살예방사업 발전 방향 모색",
+  "published": "2026-12-07 14:33",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492814&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-08 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492812",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
+  "published": "2026-12-07 11:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492812&act=view",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-08 09:00",
+  "review": "관련 있음",
+  "review_hits": [
+   "관절"
+  ],
+  "notice_no": "2026-253"
+ },
+ {
+  "id": "mohw_press:1492810",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "K-보건의료 빅데이터 정책 노하우 아세안 10개국으로 확산",
+  "published": "2026-12-07 10:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492810&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-08 09:00"
+ },
+ {
+  "id": "mohw_press:1492809",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "거동 불편 장기요양 어르신, 집에서 ‘자립훈련’ 받고 건강한 일상 생활하세요",
+  "published": "2026-12-07 10:03",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492809&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-08 09:00"
+ },
+ {
+  "id": "mohw_notice:1492807",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 성인 암생존자통함지지사업 수행기관 신규 선정 공모",
+  "published": "2026-12-07 09:19",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492807&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-08 09:00"
+ },
+ {
+  "id": "hira_notice:12400",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「마약류 중독환자 치료지원 시범사업」 지침 안내",
+  "published": "2026-12-07",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12400",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-08 09:00"
+ },
+ {
   "id": "mohw_press:1492800",
   "agency": "보건복지부",
   "board": "보도자료",
@@ -92,6 +170,18 @@
   "first_seen": "2026-12-05 09:00"
  },
  {
+  "id": "mohw_notice:1492788",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "보건복지부 국립대병원정책과 파견근무자 모집 안내(지방자치단체 공무원 대상)",
+  "published": "2026-12-04 09:32",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492788&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-08 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:89768",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -123,7 +213,7 @@
   "id": "hira_notice:12399",
   "agency": "건강보험심사평가원",
   "board": "공지사항",
-  "title": "[행위] 의·치과 수가파일('27.1.1.)_제2장 검사료 상대가치조정 및 검체검사 위·수탁 제도 개편 관련 수가 신설·변경·삭제 안내 등",
+  "title": "[행위] 의·치과 수가파일('27.1.1.)_제2장 검사료 상대가치조정 및 검체검사 위·수탁 제도 개편 관련 수가 신설·변경·삭제 안내 등_261207 수정",
   "published": "2026-12-04",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12399",
   "categories": [
@@ -149,7 +239,7 @@
   "id": "hira_notice:12397",
   "agency": "건강보험심사평가원",
   "board": "공지사항",
-  "title": "[행위] 의·치과,한방,약국 수가파일('27.1.1.)_수가구조혁신방안 및 2027년 점수당 단가 관련 수가 신설·변경·삭제 안내",
+  "title": "[행위] 의·치과,한방,약국 수가파일('27.1.1.)_수가구조혁신방안 및 2027년 점수당 단가 관련 수가 신설·변경·삭제 안내_261207 5p40 수정",
   "published": "2026-12-04",
   "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12397",
   "categories": [
