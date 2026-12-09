@@ -1,5 +1,5 @@
 {
- "마지막알림수집": "2026-12-08 09:00",
+ "마지막알림수집": "2026-12-09 09:00",
  "연속실패": {
   "mohw_gosi": 0,
   "mohw_press": 0,
@@ -32,6 +32,8 @@
   "hira_notice:12396",
   "hira_notice:12399",
   "hira_notice:12397",
-  "mohw_gosi:1492812"
+  "mohw_gosi:1492812",
+  "hira_notice:12404",
+  "hira_notice:12401"
  ]
 }
