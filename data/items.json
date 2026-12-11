@@ -1,5 +1,419 @@
 [
  {
+  "id": "lawmaking_ogLmPp:89922",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "건축물관리법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-11",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89922",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-11",
+  "period_end": "2027-01-20"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89920",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "부동산 거래신고 등에 관한 법률 시행령 일부개정령안 입법예고",
+  "published": "2026-12-11",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89920",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-11",
+  "period_end": "2026-12-28"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89904",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "주택법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-11",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89904",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-11",
+  "period_end": "2027-01-20"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89896",
+  "agency": "보건복지부",
+  "board": "입법예고",
+  "title": "의료급여법 시행령 일부개정령안 재입법예고",
+  "published": "2026-12-11",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89896",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-11",
+  "period_end": "2027-01-21"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89870",
+  "agency": "금융위원회",
+  "board": "입법예고",
+  "title": "금융위원회와 그 소속기관 직제 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-11",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89870",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-11",
+  "period_end": "2026-12-18"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89868",
+  "agency": "보건복지부",
+  "board": "입법예고",
+  "title": "국민연금법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-11",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89868",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-11",
+  "period_end": "2026-12-22"
+ },
+ {
+  "id": "mohw_press:1492871",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "‘자살예방, 이제는 지방정부 핵심 과제로’ 전담조직 만들고 확실한 보상 제공",
+  "published": "2026-12-10 16:48",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492871&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492870",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "‘자살예방’ 우수 지방정부 36곳 선정 특별교부세 총 23억 5,400만 원 지원",
+  "published": "2026-12-10 16:36",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492870&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492866",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "‘품질 인증으로 사회서비스 질 높인다!’ 제공기관 29개소에 품질인증 부여",
+  "published": "2026-12-10 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492866&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492864",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 장애인식개선교육기관 지정 공고",
+  "published": "2026-12-10 13:55",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492864&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492862",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "복지부, ‘김의성의 빌런 3부작’, 「2026 대한민국 디지털광고대상」에서 대상 수상",
+  "published": "2026-12-10 11:24",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492862&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492860",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "Burr, Saw등 절삭기류 치료재료 비용 산정 가능 행위 목록",
+  "published": "2026-12-10 11:03",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492860&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492859",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 군인 금연지원서비스 민간위탁사업 수행기관 재공모",
+  "published": "2026-12-10 10:10",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492859&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492858",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "개인정보관리 전문기관(특수전문기관) 변경승인 공고_카카오헬스케어",
+  "published": "2026-12-10 09:55",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492858&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492857",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 공용윤리위원회 신규 지정 신청 안내",
+  "published": "2026-12-10 09:33",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492857&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89888",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "물류정책기본법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-10",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89888",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-10",
+  "period_end": "2027-01-20"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89886",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "물류정책기본법 시행규칙 일부개정안 입법예고",
+  "published": "2026-12-10",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89886",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-10",
+  "period_end": "2027-01-20"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89884",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "화물자동차 운수사업법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-10",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89884",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "period_start": "2026-12-10",
+  "period_end": "2027-01-19"
+ },
+ {
+  "id": "hira_notice:12407",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[보건복지부 공고 제2026 - 978호] Burr, Saw등 절삭기류 치료재료 비용 산정 가능 행위 목록",
+  "published": "2026-12-10",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12407",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "hira_notice:12406",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[보건복지부 공고 제2026-962호] \"제3기 어린이 재활의료기관 지정·운영 시범사업 참여기관 지정 공고\"",
+  "published": "2026-12-10",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12406",
+  "categories": [
+   "재활·통증 치료"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "hira_press:12005",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 전북본부, ‘세계 인권의 날’ 맞아 중증발달장애 환우 인권 보호 활동 및 나눔 실천",
+  "published": "2026-12-10",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12005",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "hira_press:12004",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 전남광주본부, 지역사회공헌 인정패·보건복지부장관 표창 동시 수상",
+  "published": "2026-12-10",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12004",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "hira_press:12003",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 부산본부, 지역사회공헌 7년 연속 인정, 3년 연속 최고등급 ‘S’ 획득",
+  "published": "2026-12-10",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12003",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492855",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "장애인 개인예산제 시범사업(4차년도) 지역 선정 공모 안내",
+  "published": "2026-12-09 18:03",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492855&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492852",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "어르신 곁 지킨 돌봄 현장 격려, 퇴원 후 단기집중 돌봄 등 더 촘촘해진 민관협력 ‘2026년 사랑 나눔의 장’ 개최",
+  "published": "2026-12-09 17:26",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492852&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492851",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "아이들의 든든한 울타리 아동보호 우수 지방정부 9곳 선정",
+  "published": "2026-12-09 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492851&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492850",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "요양병원 간병서비스 제도화 시범사업 추진계획 마련 위한 대국민 공청회 개최",
+  "published": "2026-12-09 13:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492850&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492849",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "살던 곳에서 건강한 일상, 보건소가 만든 통합돌봄 우수사례 공유",
+  "published": "2026-12-09 13:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492849&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492848",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "긴 겨울방학, 우리아이 식사와 돌봄 ‘방학 중 틈새돌봄’이 함께합니다",
+  "published": "2026-12-09 12:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492848&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492846",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "복지도 이제는 AI 시대, ‘복지분야 디지털 전환’ 성과 공유하고 확산 방안 논의",
+  "published": "2026-12-09 10:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492846&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_press:1492844",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "어린이재활의료기관 전국 66개소로 확대, 전문재활치료 접근성 높인다",
+  "published": "2026-12-09 10:12",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492844&act=view",
+  "categories": [
+   "재활·통증 치료"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492843",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 국민보건 향상(한센인 복지증진) 유공자 공개추천 공고",
+  "published": "2026-12-09 10:08",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492843&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "mohw_notice:1492841",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "제3기 어린이 재활의료기관 지정·운영 시범사업 참여기관 지정 공고",
+  "published": "2026-12-09 09:30",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492841&act=view",
+  "categories": [
+   "재활·통증 치료"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:89788",
   "agency": "보건복지부",
   "board": "입법예고",
@@ -14,10 +428,59 @@
   "period_end": "2027-01-18"
  },
  {
+  "id": "hira_notice:12405",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 고시 제2026-254호 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정",
+  "published": "2026-12-09",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12405",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-11 09:00",
+  "review_from": "mohw_gosi:1492837"
+ },
+ {
+  "id": "hira_press:12002",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 인공지능(AI) 시대 인권보호를 위한 노사 공동선언",
+  "published": "2026-12-09",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12002",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "hira_press:12001",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 「2026년 대한민국 디지털광고대상」 대상, 우수상 2개 부문 수상 쾌거",
+  "published": "2026-12-09",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12001",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
+  "id": "hira_press:12000",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, ‘2026년 진료협력 우수사례 공모전’ 시상식 개최",
+  "published": "2026-12-09",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12000",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-11 09:00"
+ },
+ {
   "id": "mohw_gosi:1492837",
   "agency": "보건복지부",
   "board": "고시",
-  "title": "「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정",
+  "title": "「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정(수정)",
   "published": "2026-12-08 17:24",
   "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492837&act=view",
   "categories": [
