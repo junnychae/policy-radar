@@ -1,5 +1,167 @@
 [
  {
+  "id": "lawmaking_ogLmPp:89952",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "부동산투자회사법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-15",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89952",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00",
+  "period_start": "2026-12-15",
+  "period_end": "2027-01-25"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89950",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "국토교통부와 그 소속기관 직제 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-15",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89950",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00",
+  "period_start": "2026-12-15",
+  "period_end": "2026-12-22"
+ },
+ {
+  "id": "lawmaking_ptcpAdmPp:47964",
+  "agency": "보건복지부",
+  "board": "행정예고",
+  "title": "보조기기 품목분류 등에 관한 고시 일부개정고시안 행정예고",
+  "published": "2026-12-15",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/47964",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00",
+  "period_start": "2026-12-15",
+  "period_end": "2026-12-28"
+ },
+ {
+  "id": "mohw_press:1492919",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "「청년 생애 첫 연금보험료 지원」 “사전신청 10만 명” 돌파! 청년 ？ 부모 관심 뜨거워",
+  "published": "2026-12-14 16:01",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492919&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_notice:1492917",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "개인정보관리 전문기관(특수전문기관) 변경승인 공고_카카오헬스케어(파스타)",
+  "published": "2026-12-14 14:33",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492917&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_notice:1492916",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "개인정보관리 전문기관(특수전문기관) 지정 공고_삼성전자",
+  "published": "2026-12-14 14:33",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492916&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_press:1492915",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "공공보건의료 한 해 돌아보며, 우수 성과 공유 및 발전 방향 모색",
+  "published": "2026-12-14 14:22",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492915&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_press:1492914",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "신청 없이 바로 돕는 ‘그냥드림’ 1년, 복지 사각지대 1만 명 발굴",
+  "published": "2026-12-14 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492914&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492913",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「평가유예 신의료기술 고시」 일부개정",
+  "published": "2026-12-14 13:32",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492913&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492912",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「신의료기술의 안전성·유효성 평가결과 고시」 일부개정",
+  "published": "2026-12-14 13:31",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492912&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_press:1492904",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "공중보건의사, 복무 넘어 성장의 기회로, 근무여건 개선 위한 최초 초점집단면접(FGI) 실시",
+  "published": "2026-12-14 12:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492904&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_press:1492898",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "병원 넘어 가정과 지역사회로, 국립재활원, 「2026 재활로봇 심포지엄」 개최",
+  "published": "2026-12-14 09:17",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492898&act=view",
+  "categories": [
+   "재활·통증 치료"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "mohw_notice:1492897",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "「진료권역별 상급종합병원의 소요병상수」일부개정고시안 행정예고",
+  "published": "2026-12-14 09:16",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492897&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:89926",
   "agency": "보건복지부",
   "board": "입법예고",
@@ -12,6 +174,30 @@
   "first_seen": "2026-12-14 09:00",
   "period_start": "2026-12-14",
   "period_end": "2026-12-21"
+ },
+ {
+  "id": "hira_notice:12414",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[긴급] 한국전자인증 인증서 로그인 오류 안내(조치완료)",
+  "published": "2026-12-14",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12414",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
+ },
+ {
+  "id": "hira_press:12008",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 감사품질혁신상 등 감사인대회 4개 부문 수상... 감사자문위 재정비도 마쳐",
+  "published": "2026-12-14",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12008",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-15 09:00"
  },
  {
   "id": "mohw_notice:1492887",
