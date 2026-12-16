@@ -1,5 +1,235 @@
 [
  {
+  "id": "lawmaking_ogLmPp:90030",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "공항시설법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-16",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90030",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-16",
+  "period_end": "2027-01-25"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90028",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "공항시설법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-16",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90028",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-16",
+  "period_end": "2027-01-25"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89996",
+  "agency": "금융위원회",
+  "board": "입법예고",
+  "title": "상호저축은행법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-16",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89996",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-16",
+  "period_end": "2027-01-25"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89982",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "우수물류기업의 인증에 관한 규칙 일부개정령안 입법예고",
+  "published": "2026-12-16",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89982",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-16",
+  "period_end": "2027-01-26"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89980",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "도시 및 주거환경정비법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-16",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89980",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-16",
+  "period_end": "2027-01-25"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89978",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "여객자동차 운수사업법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-16",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89978",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-16",
+  "period_end": "2027-01-25"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89964",
+  "agency": "금융위원회",
+  "board": "입법예고",
+  "title": "금융위원회와 그 소속기관 직제 시행규칙 일부개정령안 재입법예고",
+  "published": "2026-12-16",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89964",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-16",
+  "period_end": "2026-12-21"
+ },
+ {
+  "id": "mohw_press:1492944",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "인공지능 기반 지역의료 대응 시스템 개발로 의료 수요 예측 및 재난 대비 강화",
+  "published": "2026-12-15 17:38",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492944&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_notice:1492936",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 보건복지부 소관 장애인단체 국고보조사업 공모사업 공고",
+  "published": "2026-12-15 15:51",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492936&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_press:1492934",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "보건복지부, AI로 행정 혁신 이끈다, ‘2026 보건복지부 제1회 AI 해커톤 경진대회’ 개최",
+  "published": "2026-12-15 14:00",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492934&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492933",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「외래진료 본인부담차등 기준 등에 관한 고시」 일부개정",
+  "published": "2026-12-15 13:55",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492933&act=view",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_press:1492932",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "“생명 지키는 응급의료 종사자들의 헌신과 노고에 감사” 제20회 응급의료 전진대회 개최",
+  "published": "2026-12-15 13:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492932&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_press:1492930",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "2026년 기획조사 결과 16억 원의 부당청구 적발",
+  "published": "2026-12-15 12:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492930&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_press:1492929",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "CSO, ‘영업 대행’에서 ‘전문 의약품 정보 전달자’로 기능하도록 책임성·투명성 강화 추진",
+  "published": "2026-12-15 12:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492929&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_gosi:1492926",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「사회보장급여 관련 공통서식에 관한 고시」일부개정",
+  "published": "2026-12-15 10:13",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1492926&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_notice:1492924",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "보조기기 품목분류 등에 관한 고시 일부개정고시안 행정예고",
+  "published": "2026-12-15 10:07",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492924&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_press:1492923",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "환자는 안전하고 유효한 의료행위를 제공받고, 의료진은 기술 가치를 인정받는 체계를 마련한다",
+  "published": "2026-12-15 10:04",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492923&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "mohw_notice:1492922",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "보스턴 코리아 공동연구 지원사업 운영관리규정 일부개정안 행정예고",
+  "published": "2026-12-15 09:25",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492922&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:89952",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -28,6 +258,20 @@
   "period_end": "2026-12-22"
  },
  {
+  "id": "lawmaking_ptcpAdmPp:47974",
+  "agency": "보건복지부",
+  "board": "행정예고",
+  "title": "보스턴 코리아 공동연구 지원사업 운영관리규정 일부개정안 행정예고",
+  "published": "2026-12-15",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/47974",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00",
+  "period_start": "2026-12-15",
+  "period_end": "2027-01-05"
+ },
+ {
   "id": "lawmaking_ptcpAdmPp:47964",
   "agency": "보건복지부",
   "board": "행정예고",
@@ -42,10 +286,46 @@
   "period_end": "2026-12-28"
  },
  {
+  "id": "hira_notice:12415",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "의약품정보시스템 서비스 장애 안내(조치완료)",
+  "published": "2026-12-15",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12415",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "hira_press:12010",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 공공데이터 품질인증 ‘최우수기관’ 선정",
+  "published": "2026-12-15",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12010",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
+  "id": "hira_press:12009",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 3년 연속 종합청렴도 1등급 달성",
+  "published": "2026-12-15",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12009",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-16 09:00"
+ },
+ {
   "id": "mohw_press:1492919",
   "agency": "보건복지부",
   "board": "보도자료",
-  "title": "「청년 생애 첫 연금보험료 지원」 “사전신청 10만 명” 돌파! 청년 ？ 부모 관심 뜨거워",
+  "title": "「청년 생애 첫 연금보험료 지원」 “사전신청 10만 명” 돌파! 청년 부모 관심 뜨거워",
   "published": "2026-12-14 16:01",
   "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492919&act=view",
   "categories": [
