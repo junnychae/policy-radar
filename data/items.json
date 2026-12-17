@@ -1,5 +1,209 @@
 [
  {
+  "id": "lawmaking_ogLmPp:90090",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "도로법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-17",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90090",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00",
+  "period_start": "2026-12-17",
+  "period_end": "2027-01-26"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90088",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "공공주택 특별법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-17",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90088",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00",
+  "period_start": "2026-12-17",
+  "period_end": "2027-01-27"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90086",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "민간임대주택에 관한 특별법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-17",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90086",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00",
+  "period_start": "2026-12-17",
+  "period_end": "2027-01-26"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90084",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "민간임대주택에 관한 특별법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-17",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90084",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00",
+  "period_start": "2026-12-17",
+  "period_end": "2027-01-26"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89992",
+  "agency": "고용노동부",
+  "board": "입법예고",
+  "title": "고용노동부와 그 소속기관 직제 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-17",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89992",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00",
+  "period_start": "2026-12-17",
+  "period_end": "2026-12-24"
+ },
+ {
+  "id": "lawmaking_ogLmPp:89990",
+  "agency": "보건복지부",
+  "board": "입법예고",
+  "title": "간호법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-17",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/89990",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00",
+  "period_start": "2026-12-17",
+  "period_end": "2027-01-06"
+ },
+ {
+  "id": "mohw_press:1492976",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "「문신사법」 시행 준비 만전, 주요 내용 사전 안내해 현장 종사자 궁금증 해소",
+  "published": "2026-12-16 16:58",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492976&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_notice:1492975",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "「맞춤형 자활지원체계 개편」 2차 시범사업 참여기관 선정 결과 공고",
+  "published": "2026-12-16 16:50",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492975&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_press:1492974",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "사회복지시설 종사자 기본급 권고기준 100% 반영하고 돌봄이음통장 도입으로 자산형성 지원",
+  "published": "2026-12-16 16:06",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492974&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_press:1492973",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "“자살예방, 지역의 역할이 중요” 이형훈 제2차관, 시도지사·시군구청장 대상 특강 실시",
+  "published": "2026-12-16 16:00",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492973&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_notice:1492964",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 효행 실천 유공자 포상계획(제55회 어버이날 기념) 공고",
+  "published": "2026-12-16 14:49",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492964&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_notice:1492960",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "[2026-23호] 민간자격 등록폐지 공고",
+  "published": "2026-12-16 14:37",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492960&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_press:1492959",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "“믿고 맡길 수 있는 산후조리원은 어디?” 2026년 평가우수기관 16곳 선정",
+  "published": "2026-12-16 12:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492959&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_press:1492958",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "의료급여 입원환자 더 건강한 식사 지원한다 내년 의료급여 식대 건강보험 수준으로 인상",
+  "published": "2026-12-16 11:31",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492958&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_press:1492948",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "앞으로 20년, 대한민국 의료 미래 국민과 함께 그린다",
+  "published": "2026-12-16 09:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1492948&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "mohw_notice:1492947",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "자살유발정보 유통 방지 조치 결과 제출에 관한 공고",
+  "published": "2026-12-16 09:28",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1492947&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:90030",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -96,6 +300,79 @@
   "first_seen": "2026-12-16 09:00",
   "period_start": "2026-12-16",
   "period_end": "2026-12-21"
+ },
+ {
+  "id": "hira_notice:12420",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「제3기 어린이 재활의료기관 시범사업 운영지침」 개정 안내",
+  "published": "2026-12-16",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12420",
+  "categories": [
+   "재활·통증 치료"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "hira_notice:12419",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[안내사항] 고시 제2026-230호, 제2026-234호 「요양급여의 적용기준 및 방법에 관한 세부사항」일부개정 관련 AI 친화적 심사기준 공개",
+  "published": "2026-12-16",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12419",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-17 09:00",
+  "review_from": "mohw_gosi:1492447"
+ },
+ {
+  "id": "hira_notice:12418",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「소아진료 지역협력체계 구축 시범사업」 연장 운영 안내",
+  "published": "2026-12-16",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12418",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "hira_notice:12417",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "건강보험심사평가원 누리집 메뉴 변경 안내",
+  "published": "2026-12-16",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12417",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "hira_notice:12416",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「마약류 중독환자 치료지원 시범사업」 지침 관련 추가 질의응답 안내",
+  "published": "2026-12-16",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12416",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
+ },
+ {
+  "id": "hira_press:12011",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, AI 친화적 심사기준 첫 공개",
+  "published": "2026-12-16",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12011",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-17 09:00"
  },
  {
   "id": "mohw_press:1492944",
