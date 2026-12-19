@@ -1,5 +1,89 @@
 [
  {
+  "id": "mohw_gosi:1493006",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「의료장비현황 신고대상 및 식별부호화에 관한 기준」 일부개정",
+  "published": "2026-12-18 19:48",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493006&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493005",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「보건의료 연구데이터 통합관리규정」 제정",
+  "published": "2026-12-18 17:52",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493005&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "mohw_notice:1493004",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "보건복지부 정신건강정책과 파견근무 희망자 모집 안내 재공고(지방자치단체 공무원 대상)",
+  "published": "2026-12-18 17:06",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1493004&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "mohw_press:1493003",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "“청년의 목소리, 정책으로 잇는다” 제4차 청년 장애인정책 포럼 개최",
+  "published": "2026-12-18 16:39",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493003&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "mohw_press:1493002",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "가족이 함께 근무하는 복지 현장, ‘행복동행 사회복지공무원 가족’ 선정",
+  "published": "2026-12-18 14:20",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493002&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "mohw_press:1493001",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "간암·만성콩팥병 환자 대상 새로운 치료 가능성 모색, 첨단재생의료 임상연구 2건 적합 의결",
+  "published": "2026-12-18 14:17",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493001&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "mohw_press:1493000",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "조기발견부터 돌봄까지, 2027년 장애아동·가족 지원 사업 성과 공유",
+  "published": "2026-12-18 10:35",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493000&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
   "id": "lawmaking_ogLmPp:90108",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -40,6 +124,44 @@
   "first_seen": "2026-12-18 09:00",
   "period_start": "2026-12-18",
   "period_end": "2027-01-08"
+ },
+ {
+  "id": "hira_notice:12428",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "2026년 전문병원 의료질평가지원금 평가 지표점수 및 평가결과 안내",
+  "published": "2026-12-18",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12428",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "hira_notice:12427",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 의·치과,한방,약국 수가파일('27.1.1.)_비대면 진찰료, 비대면 약국약제비 관련 수가 신설·변경 안내",
+  "published": "2026-12-18",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12427",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-12-19 09:00"
+ },
+ {
+  "id": "hira_notice:12426",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 고시 제2026-262호「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
+  "published": "2026-12-18",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12426",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-19 09:00",
+  "review_from": "mohw_gosi:1492994"
  },
  {
   "id": "mohw_gosi:1492994",
