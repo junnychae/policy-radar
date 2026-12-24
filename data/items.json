@@ -1,5 +1,325 @@
 [
  {
+  "id": "mohw_press:1493290",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "제6기(’27~’29) 상급종합병원 47개소 지정",
+  "published": "2026-12-24 06:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493290&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90156",
+  "agency": "보건복지부",
+  "board": "입법예고",
+  "title": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 시행령 일부개정령안 입법예고",
+  "published": "2026-12-24",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90156",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00",
+  "period_start": "2026-12-24",
+  "period_end": "2027-01-04"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90154",
+  "agency": "고용노동부",
+  "board": "입법예고",
+  "title": "산업안전보건기준에 관한 규칙 일부개정령안 입법예고",
+  "published": "2026-12-24",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90154",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00",
+  "period_start": "2026-12-24",
+  "period_end": "2027-02-02"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90142",
+  "agency": "고용노동부",
+  "board": "입법예고",
+  "title": "산업안전보건법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-24",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90142",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00",
+  "period_start": "2026-12-24",
+  "period_end": "2027-02-02"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90140",
+  "agency": "고용노동부",
+  "board": "입법예고",
+  "title": "산업안전보건법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-24",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90140",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00",
+  "period_start": "2026-12-24",
+  "period_end": "2027-02-02"
+ },
+ {
+  "id": "mohw_press:1493289",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "1급 응급구조사 아나필락시스 쇼크에 앰플 주사, 중증외상 진료체계 개편 방안 등 논의",
+  "published": "2026-12-23 18:08",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493289&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493285",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "암검진 실시기준 고시 일부개정",
+  "published": "2026-12-23 16:16",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493285&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493284",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「선별급여 지정 및 실시 등에 관한 기준」 고시 일부개정",
+  "published": "2026-12-23 15:58",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493284&act=view",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493283",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「요양급여내역 확인시스템 운영 등에 관한 고시」 제정",
+  "published": "2026-12-23 15:48",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493283&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_press:1493282",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "영아 학대의심사망사건 심층 분석해 제도적 사각지대 찾아낸다",
+  "published": "2026-12-23 15:39",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493282&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_press:1493180",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "의료용 마약류 처방 및 직접 조제 전 의약품안전사용정보시스템 확인 ‘의무화’",
+  "published": "2026-12-23 12:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493180&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_press:1493179",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "“지팡이에서 희망으로, 다시 걷는 아버지와 아들” 의료급여 수급자 일상 복귀 우수사례 선정",
+  "published": "2026-12-23 12:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493179&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493177",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「진료권역별 상급종합병원의 소요병상수」고시 일부개정",
+  "published": "2026-12-23 10:59",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493177&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_notice:1493176",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년도 「필수의료 간호사 양성지원」 사업 참여기관 모집 공모",
+  "published": "2026-12-23 10:39",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1493176&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_press:1493175",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "정은경 장관, 지역 정신건강 현장 찾아 공적 대응체계 점검",
+  "published": "2026-12-23 10:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493175&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_press:1493174",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "지역이 주도하는 사회서비스 혁신, 국민의 일상 바꾸다",
+  "published": "2026-12-23 10:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493174&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_press:1493173",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "건강하고 활기찬 노후 위한 지역사회, 어르신이 직접 만든다, 제1기 ‘고령친화도시’ 모집",
+  "published": "2026-12-23 10:01",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493173&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "mohw_notice:1493172",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년도 고령친화도시 지정계획 공고",
+  "published": "2026-12-23 09:57",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1493172&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_notice:12437",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "약제 상한금액 재평가 결과 사전열람 일정 안내",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12437",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_notice:12436",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[자동차보험] 자보심사지침 공고 안내(건강보험심사평가원 공고 제2026-285호)",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12436",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_notice:12435",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[건강보험심사평가원 공고 제2026-284호] 「차세대염기서열분석기반 유전자 패널검사」 실시기관 승인 및 갱신 신청 안내",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12435",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_press:12018",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "2026년 제10차 중증(암)질환심의위원회 심의결과 공개",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12018",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_press:12017",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 경기남부본부, 연말연시 맞아 여주 천사들의 집에 사랑나눔 실천",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12017",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_press:12016",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "홍승권 심평원장, “소통과 자율 중심으로 신뢰받는 심사체계 만들겠다”",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12016",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_press:12015",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 이수연 상임감사,직무청렴계약 체결",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12015",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
+  "id": "hira_press:12014",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 강원본부, ‘사랑의 연탄 나눔’ 으로 지역사회 취약계층 겨울나기 지원",
+  "published": "2026-12-23",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12014",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-24 09:00"
+ },
+ {
   "id": "mohw_press:1493167",
   "agency": "보건복지부",
   "board": "보도자료",
@@ -123,7 +443,7 @@
   "id": "mohw_press:1493145",
   "agency": "보건복지부",
   "board": "보도자료",
-  "title": "의약품？의료기기 연구 성과 사업화 촉진, 첨복단지 내 생산시설 규모 규제 대폭 완화",
+  "title": "의약품·의료기기 연구 성과 사업화 촉진, 첨복단지 내 생산시설 규모 규제 대폭 완화",
   "published": "2026-12-22 13:30",
   "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493145&act=view",
   "categories": [
