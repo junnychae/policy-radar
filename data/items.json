@@ -1,5 +1,180 @@
 [
  {
+  "id": "mohw_press:1493314",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "제9차 국민연금기금운용위원회 개최",
+  "published": "2026-12-24 19:40",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493314&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493310",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정",
+  "published": "2026-12-24 17:13",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493310&act=view",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-25 09:00",
+  "review": "관련 없음",
+  "review_hits": [],
+  "notice_no": "2026-278"
+ },
+ {
+  "id": "mohw_gosi:1493308",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "보건복지부 공무원의 주식 거래 제한에 관한 지침(훈령) 일부개정",
+  "published": "2026-12-24 16:49",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493308&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_notice:1493305",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "지방의료기관 간호사 지원 시범사업 참여기관 선정 결과",
+  "published": "2026-12-24 14:43",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1493305&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_press:1493304",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "국민과 함께 만드는 미래 의료, 「의료혁신 2045 녹서」 발표",
+  "published": "2026-12-24 14:05",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493304&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_press:1493303",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "건강보험 검체검사 위·수탁 제도 27년 만에 개편",
+  "published": "2026-12-24 13:25",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493303&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493300",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "혁신형 제약기업 인증현황 고시 일부개정",
+  "published": "2026-12-24 10:54",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493300&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493299",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "전문약사 수련 교육기관 지정 일부개정고시",
+  "published": "2026-12-24 10:49",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493299&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_press:1493298",
+  "agency": "보건복지부",
+  "board": "보도자료",
+  "title": "14년 만의 인증제 전면 개편 후 혁신형 제약기업 10개 사 신규인증, 총 57개 사로 확대",
+  "published": "2026-12-24 10:48",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1493298&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493296",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "비대면진료 실시 및 관리에 관한 고시 제정",
+  "published": "2026-12-24 09:54",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493296&act=view",
+  "categories": [
+   "의원 운영 규제"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493295",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「보건복지부 복지분야 특별사법경찰관리 직무규정」 훈령 일부개정",
+  "published": "2026-12-24 09:47",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493295&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_notice:1493294",
+  "agency": "보건복지부",
+  "board": "공지사항",
+  "title": "2027년 공용윤리위원회 신규 지정 신청 안내(연장)",
+  "published": "2026-12-24 09:31",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&list_no=1493294&act=view",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493293",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정 고시",
+  "published": "2026-12-24 09:07",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493293&act=view",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "mohw_gosi:1493292",
+  "agency": "보건복지부",
+  "board": "고시",
+  "title": "「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 (부록) 검체검사 위탁에 관한 기준 고시 일부개정 및 검체검사 위·수탁 조건부보상 운영 지침 안내",
+  "published": "2026-12-24 09:04",
+  "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&list_no=1493292&act=view",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-25 09:00",
+  "review": "관련 없음",
+  "review_hits": [],
+  "notice_no": "2026-272"
+ },
+ {
   "id": "mohw_press:1493290",
   "agency": "보건복지부",
   "board": "보도자료",
@@ -66,6 +241,97 @@
   "first_seen": "2026-12-24 09:00",
   "period_start": "2026-12-24",
   "period_end": "2027-02-02"
+ },
+ {
+  "id": "lawmaking_ptcpAdmPp:48020",
+  "agency": "국토교통부",
+  "board": "행정예고",
+  "title": "부동산등의 직거래 관련 표시·광고 명시사항 세부기준 제정고시안 행정예고",
+  "published": "2026-12-24",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/48020",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00",
+  "period_start": "2026-12-24",
+  "period_end": "2027-01-05"
+ },
+ {
+  "id": "lawmaking_ptcpAdmPp:48018",
+  "agency": "국토교통부",
+  "board": "행정예고",
+  "title": "부당한 부동산등 직거래에 관한 표시·광고 행위의 유형 및 기준 제정고시안 행정예고",
+  "published": "2026-12-24",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/48018",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00",
+  "period_start": "2026-12-24",
+  "period_end": "2027-01-05"
+ },
+ {
+  "id": "lawmaking_ptcpAdmPp:48016",
+  "agency": "국토교통부",
+  "board": "행정예고",
+  "title": "공공주택 업무처리지침 등 일부개정안 행정예고",
+  "published": "2026-12-24",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/48016",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00",
+  "period_start": "2026-12-24",
+  "period_end": "2027-12-04"
+ },
+ {
+  "id": "hira_notice:12442",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "비대면진료 시범사업 종료 및 제도 시행 안내",
+  "published": "2026-12-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12442",
+  "categories": [
+   "의원 운영 규제"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "hira_notice:12439",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 (부록) 검체검사 위탁에 관한 기준 고시 일부개정 및 검체검사 위·수탁 조건부보상 운영 지침 안내",
+  "published": "2026-12-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12439",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "hira_notice:12438",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[ATC 코드] 2026년 11월 의약품 ATC 코드 부여 안내",
+  "published": "2026-12-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12438",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
+ },
+ {
+  "id": "hira_press:12019",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원 조직개편, AI 기반 심사 혁신과국민 체감을 중심에 둔 정책 평가 추진",
+  "published": "2026-12-24",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12019",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-25 09:00"
  },
  {
   "id": "mohw_press:1493289",
