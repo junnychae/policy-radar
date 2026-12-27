@@ -1,10 +1,10 @@
 {
- "마지막알림수집": "2026-12-26 09:00",
+ "마지막알림수집": "2026-12-27 09:00",
  "연속실패": {
-  "mohw_gosi": 0,
-  "mohw_press": 0,
-  "mohw_notice": 0,
-  "hira_notice": 0,
+  "mohw_gosi": 1,
+  "mohw_press": 1,
+  "mohw_notice": 1,
+  "hira_notice": 1,
   "hira_press": 0,
   "lawmaking_ogLmPp": 0,
   "lawmaking_ptcpAdmPp": 0
