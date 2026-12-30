@@ -1,5 +1,89 @@
 [
  {
+  "id": "lawmaking_ogLmPp:90210",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "주택건설기준 등에 관한 규정 일부개정령안 입법예고",
+  "published": "2026-12-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90210",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00",
+  "period_start": "2026-12-30",
+  "period_end": "2027-02-10"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90208",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "건설산업기본법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90208",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00",
+  "period_start": "2026-12-30",
+  "period_end": "2027-02-10"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90206",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "도심 내 주택공급을 위한 노후 공공청사 등 복합개발 특별법 시행령 제정안 입법예고",
+  "published": "2026-12-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90206",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00",
+  "period_start": "2026-12-30",
+  "period_end": "2027-02-10"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90204",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "도심 내 주택공급을 위한 노후 공공청사 등 복합개발 특별법 시행규칙 제정안 입법예고",
+  "published": "2026-12-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90204",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00",
+  "period_start": "2026-12-30",
+  "period_end": "2027-02-10"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90172",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "주택법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90172",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00",
+  "period_start": "2026-12-30",
+  "period_end": "2027-02-10"
+ },
+ {
+  "id": "lawmaking_ptcpAdmPp:48090",
+  "agency": "국토교통부",
+  "board": "행정예고",
+  "title": "노후공공청사등 복합개발심의위원회 운영세칙 제정훈령안 행정예고",
+  "published": "2026-12-30",
+  "url": "https://opinion.lawmaking.go.kr/gcom/admpp/48090",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00",
+  "period_start": "2026-12-30",
+  "period_end": "2027-01-19"
+ },
+ {
   "id": "lawmaking_ogLmPp:90166",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -40,6 +124,90 @@
   "first_seen": "2026-12-29 09:00",
   "period_start": "2026-12-29",
   "period_end": "2027-01-18"
+ },
+ {
+  "id": "hira_notice:12455",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "허가초과 약제 비급여 사용 승인·불승인 사례 공개",
+  "published": "2026-12-29",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12455",
+  "categories": [
+   "비급여·관리급여"
+  ],
+  "first_seen": "2026-12-30 09:00"
+ },
+ {
+  "id": "hira_notice:12454",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[청구방법] 고시 제2026-264호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정﻿",
+  "published": "2026-12-29",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12454",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2026-12-30 09:00"
+ },
+ {
+  "id": "hira_notice:12453",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[질병군] 치료재료 별도보상 코드 목록('27.1.1. 기준)",
+  "published": "2026-12-29",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12453",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00"
+ },
+ {
+  "id": "hira_notice:12452",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[약제] 고시 제2026-286호 요양급여의 적용기준 및 방법에 관한 세부사항 안내(수정)",
+  "published": "2026-12-29",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12452",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-30 09:00"
+ },
+ {
+  "id": "hira_notice:12451",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위 및 치료재료] 고시 제2026-269호 「선별급여 지정 및 실시 등에 관한 기준」 일부개정",
+  "published": "2026-12-29",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12451",
+  "categories": [
+   "급여기준·심사"
+  ],
+  "first_seen": "2026-12-30 09:00"
+ },
+ {
+  "id": "hira_press:12022",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "심평원, 항공마일리지로 이웃에 온기 전해",
+  "published": "2026-12-29",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12022",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00"
+ },
+ {
+  "id": "hira_press:12021",
+  "agency": "건강보험심사평가원",
+  "board": "보도자료",
+  "title": "마취 적정성 평가결과 병원급 첫 공개",
+  "published": "2026-12-29",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=12021",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2026-12-30 09:00"
  },
  {
   "id": "lawmaking_ogLmPp:90144",
