@@ -98,6 +98,34 @@
   "period_end": "2027-02-10"
  },
  {
+  "id": "lawmaking_ogLmPp:90192",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "학교용지 복합개발 지원을 위한 특별법 시행령 일부개정령안 입법예고",
+  "published": "2026-12-31",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90192",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2027-01-01 09:00",
+  "period_start": "2026-12-31",
+  "period_end": "2027-02-10"
+ },
+ {
+  "id": "lawmaking_ogLmPp:90190",
+  "agency": "국토교통부",
+  "board": "입법예고",
+  "title": "학교용지 복합개발 지원을 위한 특별법 시행규칙 일부개정령안 입법예고",
+  "published": "2026-12-31",
+  "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp/90190",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2027-01-01 09:00",
+  "period_start": "2026-12-31",
+  "period_end": "2027-02-10"
+ },
+ {
   "id": "lawmaking_ogLmPp:90184",
   "agency": "국토교통부",
   "board": "입법예고",
@@ -152,6 +180,129 @@
   "first_seen": "2026-12-31 09:00",
   "period_start": "2026-12-31",
   "period_end": "2027-01-20"
+ },
+ {
+  "id": "hira_notice:12490",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[청구방법] 고시 제2026-308호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정﻿﻿",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12490",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12489",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[행위] 의·치과,한방,약국 수가파일('27.1.1.)_「포괄 2차 종합병원 지원사업」 등 안내(시범사업수가 2차 공지)",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12489",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12488",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「상급종합병원 구조전환 지원사업」 지침 및 행위 목록 개정 안내",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12488",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12487",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[질병군] 행위 별도보상 코드 목록('27.1.1. 기준) 수정",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12487",
+  "categories": [
+   "기타"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12485",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[의료급여] 보건복지부 고시 제2026-309호,「의료급여수가의 기준 및 일반기준」 일부개정",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12485",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12482",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[질병군] 고시 제2026-288호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12482",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12481",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령 세부사항」 일부개정 (건강보험심사평가원 공고 제2026-292호)",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12481",
+  "categories": [
+   "수가·상대가치",
+   "급여기준·심사"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12480",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[자동차보험] 자동차보험진료수가 파일 일부개정 안내(2027.1.1. 진료분) (수정)",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12480",
+  "categories": [
+   "수가·상대가치",
+   "실손·자동차·산재"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12479",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[청구방법] 고시 제2026-292호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정﻿",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12479",
+  "categories": [
+   "수가·상대가치"
+  ],
+  "first_seen": "2027-01-01 09:00"
+ },
+ {
+  "id": "hira_notice:12478",
+  "agency": "건강보험심사평가원",
+  "board": "공지사항",
+  "title": "[질병군] 고시 제 2026-261호 「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정_질의응답 추가",
+  "published": "2026-12-31",
+  "url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12478",
+  "categories": [
+   "수가·상대가치",
+   "비급여·관리급여"
+  ],
+  "first_seen": "2027-01-01 09:00"
  },
  {
   "id": "lawmaking_ogLmPp:90210",
