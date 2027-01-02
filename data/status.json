@@ -1,36 +1,36 @@
 {
- "마지막수집": "2027-01-01 09:00",
+ "마지막수집": "2027-01-02 09:00",
  "최초수집": "2026-11-26 13:21",
  "소스": [
   {
    "id": "mohw_gosi",
    "기관": "보건복지부",
    "게시판": "고시",
-   "상태": "실패",
-   "읽은글": 0,
-   "새글": 0,
+   "상태": "성공",
+   "읽은글": 30,
+   "새글": 30,
    "경고": [],
-   "오류": "접속 실패 ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)) — robots.txt를 확인하지 못해 수집하지 않음"
+   "오류": null
   },
   {
    "id": "mohw_press",
    "기관": "보건복지부",
    "게시판": "보도자료",
-   "상태": "실패",
-   "읽은글": 0,
-   "새글": 0,
+   "상태": "성공",
+   "읽은글": 30,
+   "새글": 30,
    "경고": [],
-   "오류": "접속 실패 ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)) — robots.txt를 확인하지 못해 수집하지 않음"
+   "오류": null
   },
   {
    "id": "mohw_notice",
    "기관": "보건복지부",
    "게시판": "공지사항",
-   "상태": "실패",
-   "읽은글": 0,
-   "새글": 0,
+   "상태": "성공",
+   "읽은글": 30,
+   "새글": 17,
    "경고": [],
-   "오류": "접속 실패 ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)) — robots.txt를 확인하지 못해 수집하지 않음"
+   "오류": null
   },
   {
    "id": "hira_notice",
@@ -38,10 +38,8 @@
    "게시판": "공지사항",
    "상태": "성공",
    "읽은글": 10,
-   "새글": 10,
-   "경고": [
-    "읽은 10건이 모두 새 글 — 그 사이 놓친 글이 있을 수 있음"
-   ],
+   "새글": 0,
+   "경고": [],
    "오류": null
   },
   {
@@ -60,7 +58,7 @@
    "게시판": "입법예고",
    "상태": "성공",
    "읽은글": 214,
-   "새글": 2,
+   "새글": 0,
    "경고": [],
    "오류": null
   },
